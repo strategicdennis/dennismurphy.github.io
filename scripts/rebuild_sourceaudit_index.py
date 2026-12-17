@@ -144,6 +144,10 @@ def rebuild(dashboard):
             if row.get("related_claim_id"):
                 followup_links[row["related_claim_id"]].append(row["id"])
 
+    for code, filename in footnote_file_by_paper.items():
+        footnotes = contents[filename]["rows"][code]
+        coverage[code]["linked"] = sum(row[0] in claim_links for row in footnotes)
+
     shared_keys = {record["key"] for record in all_shared.values()}
     family_keys = {record["key"] for record in all_shared.values() if record["type"].startswith("Footnote source family")}
     if len(shared_keys) != len(all_shared):
