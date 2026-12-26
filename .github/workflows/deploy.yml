@@ -39,6 +39,12 @@ jobs:
           TZ: America/New_York
         run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
+      - name: Restore the complete AI source audit and verify its checksum
+        run: |
+          mkdir -p public/technologyandsecurity
+          cat dashboard-source/technologyandsecurity/audit.gz.?? | gzip -dc > public/technologyandsecurity/sourceaudit.html
+          echo "cabd46665b0561c5f8e248b76995f59da3b0e149f4bd666f3f1c92882ecc5179  public/technologyandsecurity/sourceaudit.html" | sha256sum --check
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
