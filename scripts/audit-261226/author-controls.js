@@ -8,7 +8,7 @@
    const name=chip.dataset.author;
    if(!directory.has(name)){
     const variants=info[name]?.variants||[];
-    directory.set(name,{name,variants,chips:[],search:fold([name,...variants].join(' '))});
+    directory.set(name,{name,variants,chips:[],search:fold([name,info[name]?.id,info[name]?.orcid,...variants].join(' '))});
    }
    directory.get(name).chips.push(chip);
    record.people.add(name);
@@ -73,16 +73,19 @@
   btn.setAttribute('aria-pressed',String(picked.has(name)));
   btn.setAttribute('aria-label',(picked.has(name)?'Remove ':'Filter by ')+name+', '+chips.length+' papers');
   row.append(star(name),btn);
-  if(variants.length||meta?.note||meta?.url){
+  if(meta){
    const hint=document.createElement('small');
-   hint.textContent=[variants.length?'Also listed as '+variants.join(', '):'',meta?.note].filter(Boolean).join(' · ');
+   hint.textContent=[meta.id,meta.orcid?'ORCID '+meta.orcid:'',variants.length?'Also listed as '+variants.join(', '):'',meta?.note].filter(Boolean).join(' · ');
    if(meta?.url){
     const link=document.createElement('a');link.href=meta.url;link.target='_blank';link.rel='noopener';
     link.textContent='Source ↗';hint.append(' ',link);
     if(meta.earlier){
-     const earlier=link.cloneNode();earlier.href=meta.earlier;earlier.textContent='Earlier bio ↗';
+     const earlier=link.cloneNode();earlier.href=meta.earlier;earlier.textContent='Other record ↗';
      hint.append(' · ',earlier);
     }
+   }
+   if(meta.orcid){
+    const a=document.createElement('a');a.href='https://orcid.org/'+meta.orcid;a.target='_blank';a.rel='noopener';a.textContent='ORCID ↗';hint.append(' ',a);
    }
    row.append(hint);
   }

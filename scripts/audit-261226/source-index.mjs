@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {paperAuthors,nameRecords,variants} from './authors.mjs';
+import {evidence} from './evidence.mjs';
+import {creditId,enrichDirectory,paperProof,paperAuthors,nameRecords,variants} from './authors.mjs';
 
 const works=JSON.parse(readFileSync(new URL('source-works.json',import.meta.url),'utf8'));
 const clean=s=>s.replace(/<[^>]*>/g,'').replaceAll('&amp;','&').replaceAll('&nbsp;',' ').replaceAll('&quot;','"').replace(/&#(?:39|x27);/g,"'").replace(/\s+/g,' ').trim();
@@ -16,12 +17,14 @@ const org=new Map(Object.entries({
  'State Council':'State Council of the People’s Republic of China','The State Council':'State Council of the People’s Republic of China',
  'U.S. Government Accountability Office':'U.S. Government Accountability Office'
 }));
-const organizations=new Set(('G42|L3Harris|Z2Data|Rise8|Ai2|ISC2|TOP500|G-7|HK01|C2PA|Council on Foreign Relations|Joint Chiefs of Staff|Ministry of Commerce|Cyberspace Administration of China|BIS|Stanford HAI|Reuters|Anthropic|OpenAI|Xinhua|Bloomberg|NVIDIA|Microsoft|Brookings|NATO|DeepMind|Alphabet|Google|CNBC|Apple|IBM|Meta|OpenAI|Amazon|RAND|RAND Corporation|BAE Systems|DeepSeek|DeepSeek-AI|ByteDance|Hugging Face|Lockheed Martin|Nvidia|Epoch AI|Newsweek|Intel|Tencent|Huawei|Xiaomi|Wikipedia|Axios|Politico|CNN|BBC|CSET|CSIS|NBR|IMF|OECD|ICRC|UNESCO|CFR|UNIDIR|SIPRI|NSCAI|IISS|IARPA|NNSA|NATO|CNA|NPR|TSMC|ASML|AI Now|Graphika|DeepSeek AI|TechCrunch|METR|TechInsights|SemiAnalysis|TrendForce|AMD|OpenPhil|GovAI|OpenAI Research|Airbus|CrowdStrike|Baidu|Palantir|Anduril|Alibaba|SAP|Google DeepMind|Mandiant|TikTok|Gartner|Frontier Model Forum|United Nations|Associated Press|The Economist|The Guardian|The Verge|Financial Times|New York Times|The New York Times|Washington Post|The Washington Post|Wall Street Journal|The Wall Street Journal|Defense News|People’s Daily|China Daily|South China Morning Post|Foreign Affairs|Foreign Policy|MIT Technology Review|Foreign Policy Research Institute|Semiconductor Industry Association|Special Competitive Studies Project|ChinaTalk|War on the Rocks|G7|G20|GPAI|The Register|Wired|WIRED|Nature|Science|The Hill|The Diplomat|Open Philanthropy|Our World in Data').split('|'));
-const isOrg=n=>organizations.has(n)||org.has(n)||/^(?:U\.S\.|UK |EU |Office of |Ministry of |Department of |Bureau of |House |Senate |National |Center for |Centre for |Joint Chiefs |People’s Liberation Army|Congressional |State Council|United States |World Bank|European |International Committee|PRC |UN |North Atlantic Treaty )|\b(?:Institute|Foundation|Commission|Committee|Bureau|Association|University|Center|Centre|Project|Laboratory|Ministry|Administration|Agency|Council|Department|Alliance|Forum|Bank|Academy|Embassy|Board|Task Force|Working Group|Initiative|Team|Organization|Organisation|Press|News|Times|Journal|Review|Magazine|Gazette|Reporters|Research Service|Group|Observatory|Corporation|Technologies|Command|Authority|Government|Parliament|Network|Consortium|Secretariat|Congress|Court|Army|Navy|Air Force|Committee on .+)$/i.test(n);
+const organizations=new Set(('Executive Office of the President|European Union|International Dialogues on AI Safety|Federal Bureau of Investigation|Council of the European Union|United Nations General Assembly|Google Project Zero|The Decision Lab|The Information|PR Newswire|Canadian Centre for Cyber Security|NVIDIA Technical Blog|Microsoft Project Turing|GlobalData Strategic Intelligence|Intel Newsroom|Human Rights Watch|Concordia AI|Future of Life Institute|01.AI|o3 contributors|GLM-5-Team|G42|L3Harris|Z2Data|Rise8|Ai2|ISC2|TOP500|G-7|HK01|C2PA|Council on Foreign Relations|Joint Chiefs of Staff|Ministry of Commerce|Cyberspace Administration of China|BIS|Stanford HAI|Reuters|Anthropic|OpenAI|Xinhua|Bloomberg|NVIDIA|Microsoft|Brookings|NATO|DeepMind|Alphabet|Google|CNBC|Apple|IBM|Meta|OpenAI|Amazon|RAND|RAND Corporation|BAE Systems|DeepSeek|DeepSeek-AI|ByteDance|Hugging Face|Lockheed Martin|Nvidia|Epoch AI|Newsweek|Intel|Tencent|Huawei|Xiaomi|Wikipedia|Axios|Politico|CNN|BBC|CSET|CSIS|NBR|IMF|OECD|ICRC|UNESCO|CFR|UNIDIR|SIPRI|NSCAI|IISS|IARPA|NNSA|NATO|CNA|NPR|TSMC|ASML|AI Now|Graphika|DeepSeek AI|TechCrunch|METR|TechInsights|SemiAnalysis|TrendForce|AMD|OpenPhil|GovAI|OpenAI Research|Airbus|CrowdStrike|Baidu|Palantir|Anduril|Alibaba|SAP|Google DeepMind|Mandiant|TikTok|Gartner|Frontier Model Forum|United Nations|Associated Press|The Economist|The Guardian|The Verge|Financial Times|New York Times|The New York Times|Washington Post|The Washington Post|Wall Street Journal|The Wall Street Journal|Defense News|People’s Daily|China Daily|South China Morning Post|Foreign Affairs|Foreign Policy|MIT Technology Review|Foreign Policy Research Institute|Semiconductor Industry Association|Special Competitive Studies Project|ChinaTalk|War on the Rocks|G7|G20|GPAI|The Register|Wired|WIRED|Nature|Science|The Hill|The Diplomat|Open Philanthropy|Our World in Data').split('|'));
+const isOrg=n=>!n.includes(' · ')&&organization(n);
+const organization=n=>/^Government of /.test(n)||organizations.has(n)||org.has(n)||/^(?:U\.S\.|UK |EU |Office of |Ministry of |Department of |Bureau of |House |Senate |National |Center for |Centre for |Joint Chiefs |People’s Liberation Army|Congressional |State Council|United States |World Bank|European |International Committee|PRC |UN |North Atlantic Treaty )|\b(?:Institute|Foundation|Commission|Committee|Bureau|Association|University|Center|Centre|Project|Laboratory|Ministry|Administration|Agency|Council|Department|Alliance|Forum|Bank|Academy|Embassy|Board|Task Force|Working Group|Initiative|Team|Organization|Organisation|Press|News|Times|Journal|Review|Magazine|Gazette|Reporters|Research Service|Group|Observatory|Corporation|Technologies|Command|Authority|Government|Parliament|Network|Consortium|Secretariat|Congress|Court|Army|Navy|Air Force|Committee on .+)$/i.test(n);
 const normOrg=n=>org.get(n)||({'Nvidia':'NVIDIA','The New York Times':'New York Times','The Washington Post':'Washington Post','The Wall Street Journal':'Wall Street Journal','DeepSeek AI':'DeepSeek-AI'})[n]||n;
 const checked=JSON.parse(readFileSync(new URL('source-variants.json',import.meta.url),'utf8'));
 const aliases=new Map([...variants].map(([raw,n])=>[fold(raw),n]));
 for(const [key,rec] of Object.entries(checked))for(const v of rec.variants)aliases.set(fold(v),key);
+const ambiguous=new Set(["Kai Chen","Jun Zhou","Lei Wang","Yifei Li","Yifan Xu","Zhilin Yang","Kai Zhang","Bo Zhang","Amanpreet Singh","Yi Zeng","John Chen"]);
 const printed=new Set([...paperAuthors.values()].flat());
 const byFull=new Map();
 for(const n of printed)byFull.set(fold(n),n);
@@ -80,7 +83,7 @@ function parse(src){
   segment=segment.replace(/^(?:Linked|Named|Cited) (?:\([^)]{0,180}\)|in the text)\s*:\s*/i,'');
   const match=segment.match(/^(.{1,360}?),\s+(?:“|"|<i>)([^“”"<]{2,240})/);
   const leading=clean(segment).split(', ')[0];
-  const known=leading.length<100&&(org.has(leading)||organizations.has(leading)||printed.has(leading)&&leading.includes(' ')&&leading!=='John Chen');
+  const known=leading.length<100&&(org.has(leading)||organizations.has(leading)||printed.has(leading)&&leading.includes(' ')&&!ambiguous.has(leading));
   if(!match||known&&match[1].includes(', ')&&!/ (?:&|and) /.test(match[1])&&!org.has(match[1])){
    // Some institutional references use an unquoted description instead of a title.
    if(known&&segment.includes(', '))parts.push([normOrg(leading),'']);
@@ -109,8 +112,8 @@ function parse(src){
   for(const name of a){
    const n=resolve(name);
    if(isOrg(n))parts.push([normOrg(n),'']);
-   else if(printed.has(n)&&n.includes(' ')&&!['Yi Zeng','John Chen'].includes(n))parts.push([n,'']);
-   else if(n.includes(' ')&&!knownFull.test(n)&&!/^([Vv]an|[Vv]on|[Dd]e|[Dd]a|[Dd]el|[Dd]i|[Ll]e|[Ll]a|[Aa]l) /.test(n)&&n!=='Yi Zeng'&&n!=='John Chen')parts.push([n,'']);
+   else if(printed.has(n)&&n.includes(' ')&&!ambiguous.has(n))parts.push([n,'']);
+   else if(n.includes(' ')&&!knownFull.test(n)&&!/^([Vv]an|[Vv]on|[Dd]e|[Dd]a|[Dd]el|[Dd]i|[Ll]e|[Ll]a|[Aa]l) /.test(n)&&!ambiguous.has(n))parts.push([n,'']);
    else parts.push([n,organizations.has(text)||/^(?:Breaking Defense|The Diplomat|Foreign Affairs|Foreign Policy|Defense One|Semianalysis|The New York Times|Fortune|The Atlantic|Politico|Washington Post|CNBC)$/i.test(text)?clean(segment).slice(0,145):text]);
   }
  }
@@ -118,30 +121,118 @@ function parse(src){
 }
 
 export function compileCredits(html,all,shared){
+ const records=JSON.parse(JSON.stringify({...checked,...nameRecords}));
+ const ev=evidence({resolve,org:isOrg,records,guard:requirePublicURL,works});
+ const paperTitles={};
  for(const [,id,body] of html.matchAll(/<details class="arg [^"]+" id="arg-([^"]+)"[^>]*>([\s\S]*?)<\/details>/g)){
   const citation=body.match(/<p class="chi"><b>Cite \(Chicago\):<\/b>\s*([\s\S]+?)<\/p>/)?.[1];
   const title=citation?.match(/\. (?:“|<i>)([^”<]+)/)?.[1];
-  if(title)register(clean(title),paperAuthors.get(id));
+  if(title){
+   const t=clean(title);
+   paperTitles[id]=t;
+   register(t,paperAuthors.get(id));
+   ev.paper(t,paperAuthors.get(id),id);
+  }
  }
- const names=[],keys=new Map(),papers={},entries={},common=[],links={};
+ for(const r of all)if(r.fn!==undefined)ev.collect(r.src,clean,splitCredit);
+ const names=[],ids=[],keys=new Map(),papers={},entries={},common=[],links={};
+ const reviews={},commonReview=[],bibliography={},proofs=[],seen=new Map(),orgs={};
  function add(n,scope,url){
-  const key=n+'\n'+(scope?fold(scope):'');
-  if(!keys.has(key)){keys.set(key,names.length);names.push(scope?[n,scope]:[n])}
+  const work=scope?fold(scope):'',key=n+'\n'+work;
+  if(!keys.has(key)){
+   keys.set(key,names.length);ids.push(creditId(n,work));
+   if(!n.includes(' · ')&&isOrg(n))orgs[names.length]=1;
+   names.push(scope?[n,scope]:[n]);
+  }
   const i=keys.get(key);
   if(url&&!links[i])links[i]=url;
   return i;
  }
- for(const [k,people] of paperAuthors){
-  papers[k]=people.map(n=>add(n,''));entries[k]=[];
+ function remember(proof){
+  const key=JSON.stringify(proof);
+  if(!seen.has(key)){seen.set(key,proofs.length);proofs.push(proof)}
+  return seen.get(key);
  }
- const extract=r=>[...new Set(parse(r.src).map(v=>add(...v)))];
+ for(const [k,people] of paperAuthors){
+  papers[k]=people.map(n=>add(n,''));entries[k]=[];reviews[k]=[];
+  const t=paperTitles[k]||'',hit=ev.match(t,people,'',true);
+  const p=ev.proof(hit,t,people);
+  if(p){
+   paperProof[k]={count:p[2].length,url:ev.links[p[1]]||ev.links[p[3][0]?.[4]],aux:ev.links[p[4]],
+    checked:p[2].map(j=>{
+     const detail=p[3].find(x=>x[0]===j),n=people[j];
+     return {n,url:ev.links[detail?.[4]]||ev.links[detail?.[1]]||records[n]?.url||ev.links[p[1]],orcid:detail?.[3]||records[n]?.orcid};
+    })};
+   bibliography[k]=remember(p);
+  }
+ }
+ function review(src,sub=false){
+  if(/^(?:Uncited\b|No source:|Not cited\b)/i.test(src.trim()))return [[],[0]];
+  if(/^(?:Since publication\b|Explanatory notes?\b|Translator[’']s notes?\b)/i.test(src.trim()))return [[],[1]];
+  if(/^(?:RAND Interviews? [A-Z0-9]{3,}\b|Author[’']s interviews? (?:at|with (?:a |an |several |members of ))|Interview with (?:a |an )(?:senior |US |U\.S\. |former |retired )|Anonymous (?:interview|source|official)|Personal communication|Private (?:interview|communication|conversation)|Interview with (?:an? )?(?:unnamed|anonymous)|Unnamed (?:source|official)|Author[’']s [^;]*(?:no source cited|uncited))/i.test(src.trim()))return [[],[10]];
+  const raw=src.replaceAll('&amp;','&').replace(/&#\d+;/g,' ');
+  const parts=raw.split(/;\s+(?=[\p{Lu}“"<])/u);
+  const multi=!sub&&parts.length>1&&parts.slice(1).some(p=>/“|"|<i>/.test(p));
+  if(multi){
+   const segments=parts.map(s=>review(s,true));
+   const all=[...new Set(segments.flatMap(([ids])=>ids))];
+   const proofsHere=segments.flatMap(([,r])=>r.slice(1));
+   const states=segments.map(([,r])=>r[0]);
+   const status=!all.length?2:states.every(x=>x===8)?8:states.every(x=>x===4)?4:9;
+   return [all,[status,...proofsHere]];
+  }
+  const original=parse(src);
+  let a=original,hit,t='';
+  {
+   const seg=raw.replace(/^(?:Linked|Named|Cited) (?:\([^)]{0,180}\)|in the text)\s*:\s*/i,'');
+   const m=seg.match(/^([^“”";<]{1,360}?),\s+(?:“|"|<i>)([^“”"<]{2,240})/);
+   if(m){
+    t=clean(m[2]).replace(/[.,; ]+$/,'');
+    const by=splitCredit(m[1].replace(/\s*\((?:1[89]|20)\d{2}[a-z]?\)$/,''));
+    hit=ev.match(t,by,src);
+    if(hit&&original.every(([n])=>hit.people.some(x=>family(x)===family(n)||fold(x).endsWith(' '+fold(n))))){
+     a=hit.people.map(n=>[n,ambiguous.has(n)?t:'',hit.url]);
+    }else hit=null;
+   }
+  }
+  if(!a.length){
+   const lead=clean(raw).replace(/^(?:Linked|Named|Cited)(?: in the text| \([^)]{1,145}\))?:\s*/,'');
+   const issuer=lead.match(/^([^,:;]{2,95})[,:;] /)?.[1];
+   if(issuer&&(organizations.has(issuer)||org.has(issuer)||
+     /^(?:U\.S\. Department of |Department of (?:the )?|Office of (?:the )?|Ministry of |Government of |U\.S\. Bureau of |Federal Bureau of )[A-Z][A-Za-z.’ -]+$/.test(issuer)&&
+     !/\b(?:report|speech|document|notice|circular|release|order|statement|letter|memorandum|directive|regulation|paper|interview|new|published)\b/i.test(issuer)))a=[[normOrg(issuer),'']];
+   else if(/^Regulation \(EU\) [12]\d{3}\//.test(lead))a=[['European Union','']];
+  }
+  const indexes=[...new Set(a.map(v=>add(...v)))];
+  if(!indexes.length)return [[],[2]];
+  const ns=indexes.map(i=>names[i][0]);
+  let p=t?ev.proof(hit,t,ns):null;
+  const persons=indexes.filter(i=>!orgs[i]);
+  const short=indexes.some(i=>names[i].length>1||!orgs[i]&&!names[i][0].includes(' '));
+  const independent=hit&&(!hit.paper||hit.url);
+  if(p){p[5]=indexes;p[6]=t}
+  const status=!persons.length?4:short?3:
+   p&&p[2].length===persons.length&&(!/\bet al\b/i.test(raw)||independent)&&(!raw.includes('; ')||sub)?8:
+   independent?7:hit?6:5;
+  return [indexes,p?[status,remember(p)]:[status]];
+ }
  let current;
  for(const r of all){
   if(r.paper)current=r.paper;
-  if(r.fn!==undefined)entries[r.p??current].push([r.st,...extract(r)]);
+  if(r.fn!==undefined){
+   const k=r.p??current,[indexes,result]=review(r.src);
+   entries[k].push([r.st,...indexes]);reviews[k].push(result);
+  }
  }
- for(const r of shared)common.push(extract(r));
+ for(const r of shared){
+  const [indexes,result]=review(r.src);
+  common.push(indexes);commonReview.push(result);
+ }
+ assert.equal(new Set(ids).size,names.length);
  assert.equal(Object.values(entries).flat().length,68589);
  assert.equal(common.length,7112);
- return {names,papers,entries,common,links,records:{...checked,...nameRecords}};
+ enrichDirectory(records);
+ const count=arr=>arr.reduce((a,[c])=>{a[c]++;return a},Array(11).fill(0));
+ console.log('Source attribution',count(Object.values(reviews).flat()),'shared',count(commonReview),'directory',names.length);
+ return {names,papers,entries,common,links,records,ids,orgs,reviews,commonReview,bibliography,proofs,evidence:ev.links};
 }

@@ -1,3 +1,4 @@
+import {validateIdentities} from './verify-identities.mjs';
 import {authorLinks} from './authors.mjs';
 import {orderScript} from './bibliography.mjs';
 import fs from 'node:fs';
@@ -6,7 +7,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {markup as a,script as j,cut,strip,sect,items,intro,between,keys,seq,P,S,B,DOCTYPE,DOCTYPE_ORDER,data,rows,SHARED,collections} from './parse.mjs';
 const dest=process.argv[3], here=path.dirname(fileURLToPath(import.meta.url));
-const ed='sourceaudit26.12.26', base='/technologyandsecurity/', R=base+ed+'/', H=base+ed+'.html', arc='https://github.com/strategicdennis/dennismurphy.github.io/releases/download/sourceaudit-2026-12-26-r7/sourceaudit26.12.26.html';
+const ed='sourceaudit26.12.26', base='/technologyandsecurity/', R=base+ed+'/', H=base+ed+'.html', arc='https://github.com/strategicdennis/dennismurphy.github.io/releases/download/sourceaudit-2026-12-26-r8/sourceaudit26.12.26.html';
 const list=[
  ['papers-covered','papers_covered','Papers covered','Filter, chart and export 1,718 Chicago citations.'],
  ['how','methodology','How the audit works','Review the checks, status labels and limitations.'],
@@ -65,20 +66,26 @@ save(R+'explore.js',orderScript);
 const helper=cut(j,'function fnCount','const tbody=')+'\n'+cut(j,'function rowHTML','function narrowed');
 save(R+'sources.js','const S='+JSON.stringify(S)+',B='+JSON.stringify(B)+';\n'+helper+'\n'+lib('source-people.js')+'\n'+lib('sources.js'));
 const credits=JSON.parse(cut(j,'const AUDIT_NAMES=',';\n// End credit data').slice('const AUDIT_NAMES='.length));
-save(R+'source-tags-v7.json',JSON.stringify(credits));
+validateIdentities(credits);
+save(R+'source-tags-v8.json',JSON.stringify(credits));
 assert.equal(credits.common.length,SHARED.length);
 function paperCredits(k){
- const names={},links={},records={},entries=credits.entries[k];
+ const names={},links={},records={},ids={},orgs={},proofs={},evidence={},entries=credits.entries[k];
+ const audit=credits.reviews[k];
+ for(const [, ...refs]of audit)for(const r of refs){
+  const p=proofs[r]=credits.proofs[r];
+  for(const ref of [p[1],p[4],...p[3].flatMap(x=>[x[1],x[4]])])if(ref>=0)evidence[ref]=credits.evidence[ref];
+ }
  const use=i=>{
   const rec=credits.names[i];assert(rec);
-  names[i]=rec;
+  names[i]=rec;ids[i]=credits.ids[i];if(credits.orgs[i])orgs[i]=1;
   if(credits.links[i])links[i]=credits.links[i];
   if(credits.records[rec[0]])records[rec[0]]=credits.records[rec[0]];
  };
  credits.papers[k].forEach(use);
  entries.forEach(row=>row.slice(1).forEach(use));
  assert.deepEqual(entries.map(row=>row[0]),Array.from(rows[k].filter(r=>r.fn!==undefined),r=>r.st));
- return {names,links,records,entries:{[k]:entries},papers:{[k]:credits.papers[k]}};
+ return {ids,orgs,proofs,evidence,reviews:{[k]:audit},names,links,records,entries:{[k]:entries},papers:{[k]:credits.papers[k]}};
 }
 const pages=new Map(), links=new Set();
 const anchor=(url,t,cls='')=>`<a class="${cls}" href="${url}">${t}</a>`;
@@ -90,7 +97,7 @@ function page(url,title,body,{parent='',id='',kind='',key='',tool=false,extra=''
  assert(!pages.has(url),url);
  const crumb=`<div class="crumb">${anchor(H,'Overview')}${parent?' / '+anchor(urls[parent],titles[parent]):''} / ${parent?'Reading view':esc(title)}</div>`;
  const pageHTML=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} · Source audit · 26 December 2026</title>${fonts}<link rel="stylesheet" href="${R}edition.css?bib=7">
+<title>${esc(title)} · Source audit · 26 December 2026</title>${fonts}<link rel="stylesheet" href="${R}edition.css?bib=8">
 <script defer src="${R}edition.js${id==='papers-covered'?'?bib=4':''}"></script>${extra}</head>
 <body data-root="${R}" data-kind="${kind}" data-key="${key}"><a href="#main" class="skip">Skip to content</a>${nav}
 <main id="main" class="wrap">${url===H?'':crumb+'<h1>'+esc(title)+'</h1>'}${desc?'<p class="subtitle">'+desc+'</p>':''}${tool?tools:''}
@@ -131,7 +138,7 @@ assert.equal(n,keys.length);
 const listing=sect['papers-covered'];
 assert.equal((listing.match(/class="citation"/g)||[]).length,keys.length);
 target['bibliography-app']=urls['papers-covered']+'#bibliography-app';
-panel('papers-covered',listing.replace('class="bib-query"','id="filter" class="bib-query"').replace('class="bib-count"','id="matches" class="bib-count"'),{extra:'<script defer src="'+R+'explore.js?bib=7"></script>'});
+panel('papers-covered',listing.replace('class="bib-query"','id="filter" class="bib-query"').replace('class="bib-count"','id="matches" class="bib-count"'),{extra:'<script defer src="'+R+'explore.js?bib=8"></script>'});
 panel('byPaper',tally+filter+`<div class="tally-wrap"><table class="tally-table"><thead><tr><th>Paper</th><th>Entries</th>${st.map(k=>'<th>'+S[k]+'</th>').join('')}</tr></thead><tbody>${seq.map(k=>`<tr data-entry><th scope="row">${anchor(cat[k].url,cat[k].name)}</th>${[cat[k].n,...cat[k].counts].map((v,i)=>'<td>'+anchor(urls.sources+'?paper='+encodeURIComponent(k)+(i?'&amp;status='+st[i-1]:''),num(v))+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`);
 
 const short=(s,n=240)=>s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'…':s;
@@ -171,7 +178,7 @@ flush();assert.equal(count,data.length-keys.length);
 const shared=SHARED.map(r=>({...adjust(r),cites:r.cites.map(c=>{assert(cat[c.p]);return adjust(c)})}));
 save(R+'shared.json',JSON.stringify(shared));
 save(R+'catalog.json',JSON.stringify({cat,seq}));
-const extra=`<script defer src="${R}sources.js?v=7"></script>`;
+const extra=`<script defer src="${R}sources.js?v=8"></script>`;
 const pager=`<div class="pager"></div>`;
 const audit=sect.sources.replace('<div class="table-wrap">',pager+'<div class="table-wrap">')+pager;
 panel('sources',audit,{kind:'sources',extra,desc:'Choose a paper or search the full audit. A collection-wide text search scans every source file. Results appear as they arrive.'});

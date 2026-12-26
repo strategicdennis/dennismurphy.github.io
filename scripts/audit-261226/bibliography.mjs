@@ -42,7 +42,7 @@ export function bibliography(html,groups,papers,types,strip){
   ${facet('publication','Publication type')}${facet('format','Document format')}${facet('year','Publication year')}
   <button type="button" class="bib-reset">Reset filters</button>
  </div>
- ${authorTools}
+ ${authorTools()}
  <div class="bib-result"><span><b class="bib-count" role="status"></b> papers</span><span>Choose multiple options in any filter.</span></div>
  <section class="bib-figure" aria-label="Distribution of selected papers">
   <div class="bib-figure-head">

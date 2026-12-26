@@ -1,0 +1,1761 @@
+{
+ "profiles": {
+  "Michael C. Horowitz": {
+   "url": "https://www.foreignaffairs.com/authors/michael-c-horowitz",
+   "orcid": "0000-0002-3067-7157",
+   "proof": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0257732"
+  },
+  "Paul Scharre": {
+   "url": "https://www.cnas.org/people/paul-scharre",
+   "titles": [
+    "Army of None: Autonomous Weapons and the Future of War",
+    "Four Battlegrounds: Power in the Age of Artificial Intelligence"
+   ]
+  },
+  "James Johnson": {
+   "url": "https://www.belfercenter.org/people/james-johnson",
+   "titles": [
+    "Artificial Intelligence and the Future of Warfare",
+    "Foxes and Hedgehogs in Human-Machine Nuclear Decision-Making: Cognitive Styles and the Socio-Technical Dynamics of Nuclear Deterrence"
+   ],
+   "orcid": "0000-0002-5203-8583",
+   "proof": "https://doras.dcu.ie/25503/"
+  },
+  "Robert Jervis": {
+   "url": "https://jia.sipa.columbia.edu/directory/robert-jervis",
+   "titles": [
+    "Perception and Misperception in International Politics",
+    "The Meaning of the Nuclear Revolution"
+   ]
+  },
+  "Jeffrey Ding": {
+   "url": "https://politicalscience.columbian.gwu.edu/jeffrey-ding",
+   "titles": [
+    "The Logic of Strategic Assets: From Oil to AI"
+   ]
+  },
+  "Toni Erskine": {
+   "url": "https://researchportalplus.anu.edu.au/en/persons/toni-erskine/",
+   "titles": [
+    "AI and the Decision to Go to War: Future Risks and Opportunities",
+    "AI and the Future of IR: Disentangling Flesh-and-Blood, Institutional, and Synthetic Moral Agency in World Politics",
+    "Before Algorithmic Armageddon",
+    "Computer Says, ‘War’: AI and Resort-to-Force Decision Making in a Context of Rapid Change and Global Uncertainty",
+    "‘Borgs in the Org’ and the Decision to Wage War: The Impact of AI on Institutional Learning and the Exercise of Restraint"
+   ]
+  },
+  "Vincent Boulanin": {
+   "url": "https://www.sipri.org/about/bios/dr-vincent-boulanin",
+   "titles": [
+    "Mapping the Development of Autonomy in Weapon Systems",
+    "The Impact of Artificial Intelligence on Strategic Stability and Nuclear Risk"
+   ]
+  },
+  "Jon R. Lindsay": {
+   "url": "https://www.cc.gatech.edu/cv/jlindsay30",
+   "titles": [
+    "Age of Deception: Cybersecurity as Secret Statecraft",
+    "Demystifying the Quantum Threat: Infrastructure, Implementation, and Intelligence Advantage",
+    "Information Technology and Military Power",
+    "Prediction and Judgment",
+    "Prediction and Judgment: Why Artificial Intelligence Increases the Importance of Humans in War",
+    "Stuxnet and the Limits of Cyber Warfare",
+    "War Is from Mars, AI Is from Venus",
+    "War Is from Mars, AI Is from Venus: Rediscovering the Institutional Context of Military Automation",
+    "Weaving Tangled Webs: Offense, Defense, and Deception in Cyberspace"
+   ],
+   "orcid": "0000-0001-9218-4932",
+   "proof": "https://journals.sagepub.com/doi/10.1177/00223433231217664"
+  },
+  "Matthijs M. Maas": {
+   "url": "https://matthijsmaas.com/uploads/Academic%20CV%20-%20Matthijs%20Maas%20-%20Sep%202025.pdf#page=2",
+   "titles": [
+    "Architectures of Global AI Governance: From Technological Change to Human Choice",
+    "Fragmentation and the Future: Investigating Architectures for International AI Governance",
+    "How Viable Is International Arms Control for Military Artificial Intelligence?",
+    "How Viable Is International Arms Control for Military Artificial Intelligence? Three Lessons from Nuclear Weapons",
+    "How Viable is International Arms Control for Military Artificial Intelligence? Three Lessons from Nuclear Weapons",
+    "Should Artificial Intelligence Governance Be Centralised? Design Lessons from History",
+    "The Future of International Scientific Assessments of AI's Risks",
+    "The Future of International Scientific Assessments of AI’s Risks"
+   ],
+   "orcid": "0000-0002-6170-9393",
+   "proof": "https://academic.oup.com/book/61416"
+  },
+  "Ashley Deeks": {
+   "url": "https://www.justsecurity.org/author/deeksashley/"
+  },
+  "Rebecca Crootof": {
+   "url": "https://law.richmond.edu/faculty/rcrootof/"
+  },
+  "Nick Bostrom": {
+   "url": "https://www.csap.cam.ac.uk/network/nick-bostrom/"
+  },
+  "Tim Fist": {
+   "url": "https://aigi.ox.ac.uk/people/tim-fist/",
+   "titles": [
+    "Frontier AI Regulation: Managing Emerging Risks to Public Safety",
+    "Governing Through the Cloud: The Intermediary Role of Compute Providers in AI Regulation"
+   ]
+  },
+  "Lauren Kahn": {
+   "url": "https://cset.georgetown.edu/staff/lauren-kahn/",
+   "titles": [
+    "AI Safety and Automation Bias"
+   ]
+  },
+  "Allan Dafoe": {
+   "url": "https://www.allandafoe.com/home"
+  },
+  "Miles Brundage": {
+   "url": "https://ifp.org/author/miles-brundage/"
+  },
+  "Dario Amodei": {
+   "url": "https://darioamodei.com/",
+   "titles": [
+    "Machines of Loving Grace",
+    "On DeepSeek and Export Controls",
+    "Policy on the AI Exponential",
+    "The Adolescence of Technology",
+    "The Urgency of Interpretability",
+    "Trump Can Keep America’s AI Advantage",
+    "We Must Pace the Frontier",
+    "We Must Pace the Frontier, Part 2"
+   ]
+  },
+  "Jack Clark": {
+   "url": "https://cset.georgetown.edu/staff/jack-clark"
+  },
+  "Jared Kaplan": {
+   "url": "https://www.hertzfoundation.org/people/jared-kaplan/"
+  },
+  "Amanda Askell": {
+   "url": "https://askell.io/files/Askell-CV.pdf#page=1",
+   "titles": [
+    "Release Strategies and the Social Impacts of Language Models"
+   ]
+  },
+  "Shahar Avin": {
+   "url": "https://www.shaharavin.com/",
+   "titles": [
+    "Computing Power and the Governance of Artificial Intelligence",
+    "Frontier AI Regulation: Managing Emerging Risks to Public Safety",
+    "Model Evaluation for Extreme Risks",
+    "The Malicious Use of Artificial Intelligence",
+    "The Malicious Use of Artificial Intelligence: Forecasting, Prevention, and Mitigation"
+   ]
+  },
+  "Stuart Russell": {
+   "url": "https://www.chathamhouse.org/about-us/our-people/stuart-russell",
+   "titles": [
+    "Artificial Intelligence: A Modern Approach"
+   ]
+  },
+  "Yoshua Bengio": {
+   "url": "https://www.judiciary.senate.gov/imo/media/doc/2023-07-26_-_testimony_-_bengio.pdf#page=13"
+  },
+  "M. Taylor Fravel": {
+   "url": "https://www.uscc.gov/sites/default/files/2021-01/M_Taylor_Fravel_bio.pdf#page=1",
+   "titles": [
+    "Active Defense: China’s Military Strategy since 1949"
+   ]
+  },
+  "Kenneth Payne": {
+   "url": "https://kclpure.kcl.ac.uk/portal/en/persons/kenneth.payne",
+   "titles": [
+    "AI IR: Charting International Relations in the Age of Artificial Intelligence",
+    "Strategy, Evolution, and War: From Apes to Artificial Intelligence"
+   ]
+  },
+  "Ryan Fedasiuk": {
+   "url": "https://cset.georgetown.edu/staff/ryan-fedasiuk",
+   "titles": [
+    "Chinese Perspectives on AI and Future Military Capabilities",
+    "Messier than Oil: Assessing Data Advantage in Military AI"
+   ]
+  },
+  "Vipin Narang": {
+   "url": "https://www.war.gov/About/Biographies/Biography/Article/3001188/vipin-narang/"
+  },
+  "Caitlin Talmadge": {
+   "url": "https://cis.mit.edu/our-people/caitlin-talmadge"
+  },
+  "Zachary Kallenborn": {
+   "url": "https://www.kcl.ac.uk/people/zachary-kallenborn"
+  },
+  "Heather Williams": {
+   "url": "https://www.csis.org/people/heather-williams"
+  },
+  "David Silver": {
+   "url": "https://www.royalsociety.org/people/david-silver-35033/"
+  },
+  "Anders Sandberg": {
+   "url": "https://www.iffs.se/en/research/researchers/anders-sandberg-1/"
+  },
+  "Tom F. A. Watts": {
+   "url": "https://www.tandfonline.com/doi/full/10.1080/03071847.2024.2413275"
+  },
+  "Herman Kahn": {
+   "url": "https://www.hudson.org/experts/174-herman-kahn"
+  },
+  "David Kahn": {
+   "url": "https://www.nsa.gov/History/Cryptologic-History/Historical-Figures/Historical-Figures-View/Article/2446960/dr-david-kahn/"
+  },
+  "Josh A. Goldstein": {
+   "url": "https://cset.georgetown.edu/staff/josh-a-goldstein/",
+   "titles": [
+    "Controlling Large Language Model Outputs: A Primer",
+    "Deepfakes, Elections, and Shrinking the Liar's Dividend",
+    "How to Assess the Likelihood of Malicious Use of Advanced AI Systems"
+   ]
+  },
+  "Ling S. Chen": {
+   "url": "https://www.lingchen-scholar.com/",
+   "titles": [
+    "Manipulating Globalization: The Influence of Bureaucrats on Business in China"
+   ]
+  },
+  "Ezra F. Vogel": {
+   "url": "https://fairbank.fas.harvard.edu/person/ezra-vogel/",
+   "titles": [
+    "Deng Xiaoping and the Transformation of China"
+   ]
+  },
+  "David A. Shlapak": {
+   "url": "https://www.uscc.gov/sites/default/files/Schlapak_031810BIO.pdf#page=1",
+   "titles": [
+    "A Question of Balance: Political Context and Military Aspects of the China-Taiwan Dispute"
+   ]
+  },
+  "Abraham L. Newman": {
+   "url": "https://uschinadialogue.georgetown.edu/people/abraham-newman",
+   "titles": [
+    "Weaponized Interdependence"
+   ]
+  },
+  "William C. Hannas": {
+   "url": "https://cset.georgetown.edu/wp-content/uploads/CSET-Wuhans-AI-Development.pdf#page=20",
+   "titles": [
+    "China's Cognitive AI Research",
+    "Chinese Critiques of Large Language Models",
+    "Spotlight on Beijing Institute for General Artificial Intelligence",
+    "Spotlight on Beijing Institute of General Artificial Intelligence",
+    "Wuhan's AI Development: China's Alternative Springboard to Artificial General Intelligence (AGI)"
+   ]
+  },
+  "Daniel H. Chou": {
+   "url": "https://cset.georgetown.edu/wp-content/uploads/CSET-Wuhans-AI-Development.pdf#page=20",
+   "titles": [
+    "China's Cognitive AI Research",
+    "Chinese Critiques of Large Language Models",
+    "Spotlight on Beijing Institute of General Artificial Intelligence",
+    "Wuhan's AI Development: China's Alternative Springboard to Artificial General Intelligence (AGI)"
+   ]
+  },
+  "Steven Feldstein": {
+   "url": "https://carnegieendowment.org/posts/2023/10/the-consequences-of-generative-ai-for-democracy-governance-and-war",
+   "titles": [
+    "The Consequences of Generative AI for Democracy, Governance and War",
+    "The Disruptive Politics of AI"
+   ]
+  },
+  "Joshua A. Schwartz": {
+   "url": "https://www.joshuaaschwartz.com/op-ed.html",
+   "titles": [
+    "Putting Armageddon on Autopilot: How Artificial Intelligence Could Make Nuclear Threats More Effective",
+    "What Iran’s Drone Attack Portends for the Future of Warfare"
+   ]
+  },
+  "Emelia S. Probasco": {
+   "url": "https://cset.georgetown.edu/staff/emelia-probasco/",
+   "titles": [
+    "AI Safety and Automation Bias",
+    "AI for Military Decision-Making"
+   ]
+  },
+  "Andrew J. Lohn": {
+   "url": "https://cset.georgetown.edu/staff/andrew-lohn/",
+   "titles": [
+    "Adversarial Machine Learning and Cybersecurity",
+    "Anticipating AI's Impact on the Cyber Offense-Defense Balance",
+    "Beyond P(doom) for AI Risk: Quantifying Uncertainty Without Probability",
+    "Confidence-Building Measures for Artificial Intelligence: Workshop Proceedings",
+    "Controlling Large Language Model Outputs: A Primer",
+    "The Impact of AI on the Cyber Offense-Defense Balance and the Character of Cyber Conflict",
+    "Will AI Make Cyber Swords or Shields?"
+   ]
+  },
+  "Husanjot Chahal": {
+   "url": "https://www.nbr.org/people/husan-chahal/",
+   "titles": [
+    "The Indo-Pacific as the Epicenter of AI Risk"
+   ]
+  },
+  "Robert F. Trager": {
+   "url": "https://aigi.ox.ac.uk/people/robert-trager/",
+   "titles": [
+    "Computing Power and the Governance of Artificial Intelligence",
+    "Frontier AI Regulation: Managing Emerging Risks to Public Safety",
+    "Governing Through the Cloud: The Intermediary Role of Compute Providers in AI Regulation",
+    "International Institutions for Advanced AI",
+    "The Future of International Scientific Assessments of AI's Risks",
+    "The Future of International Scientific Assessments of AI’s Risks",
+    "Verification for International AI Governance"
+   ]
+  },
+  "Emily S. Weinstein": {
+   "url": "https://cset.georgetown.edu/staff/emily-weinstein/",
+   "titles": [
+    "Fueling China's Innovation: The Chinese Academy of Sciences and Its Role in the PRC's S&T Ecosystem"
+   ]
+  },
+  "Aaron B. Frank": {
+   "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA1200/RRA1275-1/RAND_RRA1275-1.chapter1.pdf#page=13",
+   "titles": [
+    "Adaptive Engagement for Undergoverned Spaces: Concepts, Challenges, and Prospects for New Approaches",
+    "Introduction: Undergoverned Spaces",
+    "Undergoverned Spaces: Problems and Prospects for a Working Definition"
+   ]
+  },
+  "William Alan Reinsch": {
+   "url": "https://www.csis.org/people/william-alan-reinsch",
+   "titles": [
+    "The Double-Edged Sword of Semiconductor Export Controls: Electronic Design Automation"
+   ]
+  },
+  "Christine Y. Wan": {
+   "url": "https://www.piie.com/experts/research-analysts/christine-y-wan",
+   "titles": [
+    "Made with China: Global Supply Chains and the Limits of US Decoupling"
+   ]
+  },
+  "Gregory C. Allen": {
+   "url": "https://www.cnas.org/people/gregory-c-allen",
+   "titles": [
+    "Artificial Intelligence and National Security"
+   ]
+  },
+  "Roy D. Kamphausen": {
+   "url": "https://www.nbr.org/people/roy-kamphausen/",
+   "titles": [
+    "Introduction: China’s Evolving Thinking on Deterrence",
+    "Introduction: The Differences and Risks in U.S.-China Military Crisis Management and Response",
+    "Right Sizing the People’s Liberation Army: Exploring the Contours of China’s Military"
+   ]
+  },
+  "Konstantin F. Pilz": {
+   "url": "https://epoch.ai/publications/trends-in-ai-supercomputers",
+   "titles": [
+    "Trends in AI Supercomputers"
+   ]
+  },
+  "Lucas Jun Koba Sato": {
+   "url": "https://proceedings.mlr.press/v267/wijk25a.html",
+   "titles": [
+    "RE-Bench: Evaluating Frontier AI R&D Capabilities of Language Model Agents against Human Experts"
+   ]
+  },
+  "Jeffrey Wu": {
+   "url": "https://dblp.uni-trier.de/pid/85/2082-3.html",
+   "titles": [
+    "Language Models Are Few-Shot Learners",
+    "Scaling Laws for Neural Language Models",
+    "Training Language Models to Follow Instructions with Human Feedback"
+   ]
+  },
+  "Yi Zeng · Virginia Tech": {
+   "url": "https://dblp.org/pid/75/148-5.html",
+   "titles": [
+    "Fine-Tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!"
+   ]
+  },
+  "Eli Sanchez": {
+   "url": "https://www.belfercenter.org/people/eli-sanchez",
+   "titles": [
+    "Seeing Through ‘Transparent Oceans’: Emerging Technology, Submarine Vulnerability, and the Future of MAD"
+   ]
+  },
+  "Elizabeth L. Sanchez": {
+   "url": "https://itif.org/person/elizabeth-sanchez/",
+   "titles": [
+    "Policy Considerations for Orbital Data Centers"
+   ]
+  },
+  "Peter Connolly": {
+   "url": "https://www.unsw.edu.au/staff/peter-connolly",
+   "titles": [
+    "Competing for Access: China’s Growing Security Interest in the Pacific Islands"
+   ]
+  },
+  "John Corrigan": {
+   "url": "https://silverado.org/team-members/john-corrigan/",
+   "titles": [
+    "Action, Reaction: Competing U.S.-China Trade & Technology Measures, 2024–2026"
+   ]
+  },
+  "David Lin": {
+   "url": "https://warontherocks.com/cogs-of-war/forged-in-a-knife-fight-chinas-brutal-domestic-ai-competition/",
+   "titles": [
+    "Forged in a Knife Fight: China’s Brutal Domestic AI Competition"
+   ]
+  },
+  "John Chen": {
+   "url": "https://www.andrewerickson.com/wp-content/uploads/2025/05/CMSI_China-Maritime-Study-18_Sea-Dragons_Special-Operations-Chinese-Military-Strategy_Chen-Wuthnow_20250509.pdf#page=49",
+   "titles": [
+    "Sea Dragons: Special Operations and Chinese Military Strategy"
+   ]
+  },
+  "James M. Acton": {
+   "url": "https://carnegieendowment.org/people/james-m-acton?center=china"
+  },
+  "Yi Zeng · Chinese Academy of Sciences": {
+   "orcid": "0000-0002-9595-9091",
+   "proof": "https://dblp.org/pid/75/148-1.html",
+   "url": "https://dblp.org/pid/75/148-1.html"
+  },
+  "Jacob Hilton": {
+   "url": "https://dblp.org/pid/182/7972.html",
+   "note": "The DBLP bibliography links TruthfulQA and InstructGPT. Researcher identifiers differ across indexes, so this tag carries no ORCID.",
+   "titles": [
+    "TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+    "Training Language Models to Follow Instructions with Human Feedback"
+   ]
+  },
+  "Sarah Logan": {
+   "url": "https://researchportalplus.anu.edu.au/en/persons/sarah-logan/",
+   "proof": "https://researchportalplus.anu.edu.au/en/persons/sarah-logan/",
+   "orcid": "0000-0003-3528-9521",
+   "note": "Both publishers identify the Australian National University’s Department of International Relations. The departmental profile supplies the identifier."
+  },
+  "Dennis Murphy": {
+   "url": "https://www.tandfonline.com/doi/full/10.1080/00396338.2025.2459023",
+   "note": "Both publisher records identify Georgia Institute of Technology. The two OpenAlex author records are not treated as evidence of two people.",
+   "titles": [
+    "The Fourth Industrial Revolution and International Security",
+    "The geopolitics of compute in the aftermath of the AI diffusion framework"
+   ]
+  },
+  "Lawrence Rubin": {
+   "url": "https://inta.gatech.edu/people/person/lawrence-rubin"
+  }
+ },
+ "byline": {
+  "‘Lavender’: The AI Machine Directing Israel's Bombing Spree in Gaza": [
+   [
+    "Yuval Abraham"
+   ],
+   "https://www.972mag.com/lavender-ai-israeli-army-gaza/",
+   []
+  ],
+  "High-Tech International Law": [
+   [
+    "Ashley Deeks"
+   ],
+   "https://www.gwlr.org/high-tech-international-law/",
+   [
+    0
+   ]
+  ],
+  "The Operational Risks of AI in Large-Scale Biological Attacks: Results of a Red-Team Study": [
+   [
+    "Christopher A. Mouton",
+    "Caleb Lucas",
+    "Ella Guest"
+   ],
+   "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA2900/RRA2977-1/RAND_RRA2977-1.pdf#page=1",
+   []
+  ],
+  "Is the SSBN Deterrent Vulnerable to Autonomous Drones?": [
+   [
+    "Jonathan Gates"
+   ],
+   "https://www.tandfonline.com/doi/abs/10.1080/03071847.2016.1265834",
+   []
+  ],
+  "I, Warbot: The Dawn of Artificially Intelligent Conflict": [
+   [
+    "Kenneth Payne"
+   ],
+   "https://academic.oup.com/book/38878",
+   [
+    0
+   ]
+  ],
+  "The Semiconductor Supply Chain: Assessing National Competitiveness": [
+   [
+    "Saif M. Khan",
+    "Alexander Mann",
+    "Dahlia Peterson"
+   ],
+   "https://cset.georgetown.edu/publication/the-semiconductor-supply-chain/",
+   []
+  ],
+  "An Introduction to Autonomy in Weapon Systems": [
+   [
+    "Paul Scharre",
+    "Michael C. Horowitz"
+   ],
+   "https://www.cnas.org/publications/reports/an-introduction-to-autonomy-in-weapon-systems",
+   [
+    0,
+    1
+   ]
+  ],
+  "Full Translation: China's ‘New Generation Artificial Intelligence Development Plan’ (2017)": [
+   [
+    "Graham Webster",
+    "Rogier Creemers",
+    "Paul Triolo",
+    "Elsa B. Kania"
+   ],
+   "https://www.newamerica.org/insights/full-translation-chinas-new-generation-artificial-intelligence-development-plan-2017/",
+   []
+  ],
+  "Deterrence Under Uncertainty: Artificial Intelligence and Nuclear Warfare": [
+   [
+    "Edward Moore Geist"
+   ],
+   "https://academic.oup.com/book/47665",
+   [
+    0
+   ]
+  ],
+  "The Secret War": [
+   [
+    "Max Hastings"
+   ],
+   "https://www.maxhastings.com/products/the-secret-war-part-one-spies-codes-and-guerrillas-19391945-max-hastings-9780008133023/",
+   [
+    0
+   ]
+  ],
+  "Active Defense: China’s Military Strategy since 1949": [
+   [
+    "M. Taylor Fravel"
+   ],
+   "https://press.princeton.edu/books/hardcover/9780691152134/active-defense",
+   [
+    0
+   ]
+  ],
+  "Silver Bullet? Asking the Right Questions About Conventional Prompt Global Strike": [
+   [
+    "James M. Acton"
+   ],
+   "https://carnegieendowment.org/russia-eurasia/research/2014/11/silver-bullet-asking-the-right-questions-about-conventional-prompt-global-strike",
+   [
+    0
+   ]
+  ],
+  "AI Is Like … A Literature Review of AI Metaphors and Why They Matter for Policy": [
+   [
+    "Matthijs M. Maas"
+   ],
+   "https://matthijsmaas.com/publication/2023.-maas-2-ai-metaphors/",
+   [
+    0
+   ]
+  ],
+  "Jurisprudential Space Junk": [
+   [
+    "Rebecca Crootof"
+   ],
+   "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3352614",
+   [
+    0
+   ]
+  ],
+  "International Law Does Not Compute": [
+   [
+    "Matthijs M. Maas"
+   ],
+   "https://matthijsmaas.com/publication/2019.-maas2019internationallawdoesnotcompute/",
+   [
+    0
+   ]
+  ],
+  "Which Ties Will Bind?": [
+   [
+    "Sam Bresnick",
+    "Ngor Luong",
+    "Kathleen Curlee"
+   ],
+   "https://cset.georgetown.edu/publication/which-ties-will-bind",
+   []
+  ],
+  "Hacking AI: A Primer for Policymakers on Machine Learning Cybersecurity": [
+   [
+    "Andrew J. Lohn"
+   ],
+   "https://cset.georgetown.edu/publication/hacking-ai/",
+   [
+    0
+   ]
+  ],
+  "Nvidia AI Chip Smuggling to China Becomes an Industry": [
+   [
+    "Qianer Liu"
+   ],
+   "https://www.theinformation.com/articles/nvidia-ai-chip-smuggling-to-china-becomes-an-industry",
+   []
+  ],
+  "Chip War: The Fight for the World's Most Critical Technology": [
+   [
+    "Chris Miller"
+   ],
+   "https://www.international.ucla.edu/ccs/event/15713",
+   [
+    0
+   ]
+  ],
+  "Producing Security": [
+   [
+    "Stephen G. Brooks"
+   ],
+   "https://press.princeton.edu/books/paperback/9780691130316/producing-security",
+   []
+  ],
+  "‘The Gospel’: How Israel Uses AI to Select Bombing Targets in Gaza": [
+   [
+    "Harry Davies",
+    "Bethan McKernan",
+    "Dan Sabbagh"
+   ],
+   "https://www.theguardian.com/world/2023/dec/01/the-gospel-how-israel-uses-ai-to-select-bombing-targets",
+   []
+  ],
+  "The Origins of Victory": [
+   [
+    "Andrew F. Krepinevich Jr."
+   ],
+   "https://yalebooks.yale.edu/book/9780300234091/the-origins-of-victory/",
+   []
+  ],
+  "The Nuclear Taboo: The United States and the Non-Use of Nuclear Weapons Since 1945": [
+   [
+    "Nina Tannenwald"
+   ],
+   "https://www.cambridge.org/core/books/the-nuclear-taboo/7ECD36D9D7B2C09B95848CAB78503A21",
+   []
+  ],
+  "Tactical Developments During the Third Year of the Russo–Ukrainian War": [
+   [
+    "Jack Watling",
+    "Nick Reynolds"
+   ],
+   "https://www.rusi.org/explore-our-research/publications/special-resources/tactical-developments-during-third-year-russo-ukrainian-war",
+   []
+  ],
+  "The Dead Hand: The Untold Story of the Cold War Arms Race and Its Dangerous Legacy": [
+   [
+    "David E. Hoffman"
+   ],
+   "https://www.pulitzer.org/winners/david-e-hoffman",
+   [
+    0
+   ]
+  ],
+  "International Norm Dynamics and Political Change": [
+   [
+    "Martha Finnemore",
+    "Kathryn Sikkink"
+   ],
+   "https://www.cambridge.org/core/journals/international-organization/article/abs/international-norm-dynamics-and-political-change/0A55ECBCC9E87EA49586E776EED8DB57",
+   []
+  ],
+  "The PLA and Intelligent Warfare: A Preliminary Analysis": [
+   [
+    "Kevin L. Pollpeter",
+    "Amanda Kerrigan"
+   ],
+   "https://www.cna.org/analyses/2021/10/the-pla-and-intelligent-warfare-preliminary-analysis",
+   []
+  ],
+  "Technological Change and International Relations": [
+   [
+    "Daniel W. Drezner"
+   ],
+   "https://fletcher.tufts.edu/research/research-publications/technological-change-international-relations",
+   [
+    0
+   ]
+  ],
+  "Robotics and the Lessons of Cyberlaw": [
+   [
+    "Ryan Calo"
+   ],
+   "https://digitalcommons.law.uw.edu/faculty-articles/23/",
+   [
+    0
+   ]
+  ],
+  "Cooperation Under the Security Dilemma": [
+   [
+    "Robert Jervis"
+   ],
+   "https://www.cambridge.org/core/journals/world-politics/article/abs/cooperation-under-the-security-dilemma/C8907431CCEFEFE762BFCA32F091C526",
+   [
+    0
+   ]
+  ],
+  "Artificial Intelligence, International Competition, and the Balance of Power": [
+   [
+    "Michael C. Horowitz"
+   ],
+   "https://tnsr.org/2018/05/artificial-intelligence-international-competition-and-the-balance-of-power/",
+   [
+    0
+   ]
+  ],
+  "The Diffusion of Military Power": [
+   [
+    "Michael C. Horowitz"
+   ],
+   "https://press.princeton.edu/books/paperback/9780691143965/the-diffusion-of-military-power",
+   [
+    0
+   ]
+  ],
+  "Army of None: Autonomous Weapons and the Future of War": [
+   [
+    "Paul Scharre"
+   ],
+   "https://www.cnas.org/publications/commentary/army-of-none-autonomous-weapons-and-the-future-of-war",
+   [
+    0
+   ]
+  ],
+  "Improved Export Controls Enforcement Technology Needed for U.S. National Security": [
+   [
+    "Gregory C. Allen",
+    "Emily Benson",
+    "William Alan Reinsch"
+   ],
+   "https://www.csis.org/analysis/improved-export-controls-enforcement-technology-needed-us-national-security",
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  "Artificial Intelligence: A Threat to Strategic Stability": [
+   [
+    "James Johnson"
+   ],
+   "https://abdn.elsevierpure.com/en/publications/artificial-intelligence-a-threat-to-strategic-stability/",
+   [
+    0
+   ]
+  ],
+  "Delegating Strategic Decision-Making to Machines: Dr. Strangelove Redux?": [
+   [
+    "James Johnson"
+   ],
+   "https://abdn.elsevierpure.com/en/publications/delegating-strategic-decision-making-to-machines-dr-strangelove-r/",
+   [
+    0
+   ]
+  ],
+  "Inadvertent Escalation in the Age of Intelligence Machines: A New Model for Nuclear Risk in the Digital Age": [
+   [
+    "James Johnson"
+   ],
+   "https://www.cambridge.org/core/journals/european-journal-of-international-security/article/inadvertent-escalation-in-the-age-of-intelligence-machines-a-new-model-for-nuclear-risk-in-the-digital-age/D1F1FC47D12FA4DCB12D1648412B696B",
+   [
+    0
+   ]
+  ],
+  "The True Impact of Allied Export Controls on the U.S. and Chinese Semiconductor Manufacturing Equipment Industries": [
+   [
+    "Gregory C. Allen"
+   ],
+   "https://www.csis.org/analysis/true-impact-allied-export-controls-us-and-chinese-semiconductor-manufacturing-equipment",
+   [
+    0
+   ]
+  ],
+  "What influences attitudes about artificial intelligence adoption: Evidence from U.S. local officials": [
+   [
+    "Michael C. Horowitz",
+    "Lauren Kahn"
+   ],
+   "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0257732",
+   [
+    0,
+    1
+   ]
+  ],
+  "Artificial Intelligence and National Security": [
+   [
+    "Gregory C. Allen",
+    "Taniel Chan"
+   ],
+   "https://www.belfercenter.org/publication/artificial-intelligence-and-national-security",
+   [
+    0,
+    1
+   ]
+  ],
+  "Artificial Intelligence and National Security.": [
+   [
+    "Daniel S. Hoadley",
+    "Nathan Jacob Lucas"
+   ],
+   "https://digital.library.unt.edu/ark%3A/67531/metadc1157028/",
+   []
+  ],
+  "Autonomous Weapons and Stability": [
+   [
+    "Paul Scharre"
+   ],
+   "https://kclpure.kcl.ac.uk/portal/en/studentTheses/autonomous-weapons-and-stability/",
+   [
+    0
+   ]
+  ],
+  "AI Datacenter Energy Dilemma—Race for AI Datacenter Space": [
+   [
+    "Dylan Patel",
+    "Daniel Nishball",
+    "Jeremie Eliahou Ontiveros"
+   ],
+   "https://semianalysis.com/2024/03/13/ai-datacenter-energy-dilemma-race/",
+   []
+  ],
+  "Cyber War Versus Cyber Realities": [
+   [
+    "Brandon Valeriano",
+    "Ryan C. Maness"
+   ],
+   "https://academic.oup.com/book/25308",
+   [
+    0,
+    1
+   ]
+  ],
+  "Inside the Apocalyptic Soviet Doomsday Machine": [
+   [
+    "Nicholas Thompson"
+   ],
+   "https://longreads.com/2009/09/23/inside-the-apocalyptic-soviet-doomsday-machine/",
+   []
+  ],
+  "The Future of Military Applications of Artificial Intelligence: A Role for Confidence-Building Measures?": [
+   [
+    "Michael C. Horowitz",
+    "Lauren Kahn",
+    "Casey Mahoney"
+   ],
+   "https://www.sciencedirect.com/science/article/pii/S0030438720300430",
+   [
+    0,
+    1
+   ]
+  ],
+  "The Future of Military Innovation Studies": [
+   [
+    "Adam Grissom"
+   ],
+   "https://www.tandfonline.com/doi/abs/10.1080/01402390600901067",
+   [
+    0
+   ]
+  ],
+  "The Emerging Era in Undersea Warfare": [
+   [
+    "Bryan Clark"
+   ],
+   "https://csbaonline.org/resource/the-emerging-era-in-undersea-warfare/",
+   [
+    0
+   ]
+  ],
+  "Analyzing Strategic Nuclear Policy": [
+   [
+    "Charles L. Glaser"
+   ],
+   "https://press.princeton.edu/books/hardcover/9780691635484/analyzing-strategic-nuclear-policy",
+   []
+  ],
+  "A View from 40,000 Feet: International Law and the Invisible Hand of Technology": [
+   [
+    "Colin B. Picker"
+   ],
+   "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=987524",
+   [
+    0
+   ]
+  ],
+  "The Logic of Accidental Nuclear War": [
+   [
+    "Bruce G. Blair"
+   ],
+   "https://www.brookings.edu/books/the-logic-of-accidental-nuclear-war/",
+   [
+    0
+   ]
+  ],
+  "The Case for Ethical Autonomy in Unmanned Systems": [
+   [
+    "Ronald C. Arkin"
+   ],
+   "https://www.tandfonline.com/doi/abs/10.1080/15027570.2010.536402",
+   [
+    0
+   ]
+  ],
+  "Strategic Computing: DARPA and the Quest for Machine Intelligence, 1983–1993": [
+   [
+    "Alex Roland",
+    "Philip Shiman"
+   ],
+   "https://www.si.edu/object/siris_sil_688424",
+   []
+  ],
+  "Attributing Cyber Attacks": [
+   [
+    "Thomas Rid",
+    "Ben Buchanan"
+   ],
+   "https://ridt.co/attributing-cyber-attacks/",
+   [
+    0,
+    1
+   ]
+  ],
+  "What Is the Offense-Defense Balance and Can We Measure It?": [
+   [
+    "Charles L. Glaser",
+    "Chaim Kaufmann"
+   ],
+   "https://theasiadialogue.com/wp-content/uploads/2019/08/Glaser202620Kaufmann20IS201988.pdf#page=1",
+   []
+  ],
+  "The Tragedy of Great Power Politics": [
+   [
+    "John J. Mearsheimer"
+   ],
+   "https://wwnorton.co.uk/books/9780393349276-the-tragedy-of-great-power-politics",
+   [
+    0
+   ]
+  ],
+  "Defense Primer: U.S. Policy on Lethal Autonomous Weapon Systems": [
+   [
+    "Kelley M. Sayler"
+   ],
+   "https://www.legistorm.com/reports/view/crs/614457/Defense_Primer_U_S_Policy_on_Lethal_Autonomous_Weapon_Systems.html",
+   [
+    0
+   ]
+  ],
+  "Improving Language Understanding by Generative Pre-Training": [
+   [
+    "Alec Radford",
+    "Karthik Narasimhan",
+    "Tim Salimans",
+    "Ilya Sutskever"
+   ],
+   "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf#page=1",
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "Countering the Digital Silk Road": [
+   [
+    "Vivek Chilukuri",
+    "Ruby Scanlon"
+   ],
+   "https://www.cnas.org/publications/reports/countering-the-digital-silk-road",
+   [
+    0,
+    1
+   ]
+  ],
+  "Nuclear Strategy in the Modern Era": [
+   [
+    "Vipin Narang"
+   ],
+   "https://press.princeton.edu/books/paperback/9780691159836/nuclear-strategy-in-the-modern-era",
+   [
+    0
+   ]
+  ],
+  "Inadvertent Escalation": [
+   [
+    "Barry R. Posen"
+   ],
+   "https://cornellpress.cornell.edu/book/9780801478857/inadvertent-escalation/",
+   [
+    0
+   ]
+  ],
+  "Offense, Defense, and the Causes of War": [
+   [
+    "Stephen Van Evera"
+   ],
+   "https://www.belfercenter.org/publication/offense-defense-and-causes-war",
+   [
+    0
+   ]
+  ],
+  "Spies, Lies, and Algorithms": [
+   [
+    "Amy B. Zegart"
+   ],
+   "https://press.princeton.edu/books/hardcover/9780691147130/spies-lies-and-algorithms",
+   []
+  ],
+  "Deterrence and Dissuasion in Cyberspace": [
+   [
+    "Joseph S. Nye Jr."
+   ],
+   "https://www.belfercenter.org/publication/deterrence-and-dissuasion-cyberspace",
+   [
+    0
+   ]
+  ],
+  "Institutions, Institutional Change, and Economic Performance": [
+   [
+    "Douglass C. North"
+   ],
+   "https://www.cambridge.org/core/books/institutions-institutional-change-andeconomic-performance/AAE1E27DF8996E24C5DD07EB79BBA7EE",
+   []
+  ],
+  "The Fourth Industrial Revolution": [
+   [
+    "Klaus Schwab"
+   ],
+   "https://www.penguin.co.uk/books/304971/the-fourth-industrial-revolution-by-schwab-klaus/9780241980538",
+   []
+  ],
+  "The Pursuit of Power": [
+   [
+    "William H. McNeill"
+   ],
+   "https://press.uchicago.edu/ucp/books/book/chicago/P/bo5975947.html",
+   []
+  ],
+  "Nuclear Weapons and Coercive Diplomacy": [
+   [
+    "Todd S. Sechser",
+    "Matthew Fuhrmann"
+   ],
+   "https://www.cambridge.org/core/books/nuclear-weapons-and-coercive-diplomacy/479C1445D90F1225D9D60B3C7C075B3E",
+   [
+    0,
+    1
+   ]
+  ],
+  "Robotics on the Battlefield Part II: The Coming Swarm": [
+   [
+    "Paul Scharre"
+   ],
+   "https://www.cnas.org/publications/reports/robotics-on-the-battlefield-part-ii-the-coming-swarm",
+   [
+    0
+   ]
+  ],
+  "Dangerous Confidence? Chinese Views on Nuclear Escalation": [
+   [
+    "Fiona S. Cunningham",
+    "M. Taylor Fravel"
+   ],
+   "https://www.belfercenter.org/publication/dangerous-confidence-chinese-views-nuclear-escalation",
+   [
+    0,
+    1
+   ]
+  ],
+  "China AI-Brain Research": [
+   [
+    "William C. Hannas",
+    "Huey-Meei Chang",
+    "Catherine Aiken",
+    "Daniel H. Chou"
+   ],
+   "https://cset.georgetown.edu/publication/china-ai-brain-research/",
+   [
+    0,
+    1,
+    2,
+    3
+   ]
+  ],
+  "Inadvertent Escalation: Conventional War and Nuclear Risks": [
+   [
+    "Barry R. Posen"
+   ],
+   "https://www.jstor.org/stable/10.7591/j.ctt1xx51d",
+   []
+  ],
+  "Cyber Strategy: The Evolving Character of Power and Coercion": [
+   [
+    "Brandon Valeriano",
+    "Benjamin M. Jensen",
+    "Ryan C. Maness"
+   ],
+   "https://academic.oup.com/book/26458",
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  "AI Safety, Security, and Stability Among Great Powers": [
+   [
+    "Andrew Imbrie",
+    "Elsa B. Kania"
+   ],
+   "https://cset.georgetown.edu/publication/ai-safety-security-and-stability-among-great-powers-options-challenges-and-lessons-learned-for-pragmatic-engagement/",
+   [
+    0,
+    1
+   ]
+  ],
+  "On Banning Autonomous Weapon Systems": [
+   [
+    "Peter Asaro"
+   ],
+   "https://www.cambridge.org/core/journals/international-review-of-the-red-cross/article/on-banning-autonomous-weapon-systems-human-rights-automation-and-the-dehumanization-of-lethal-decisionmaking/992565190BF2912AFC5AC0657AFECF07",
+   []
+  ],
+  "I, Warbot": [
+   [
+    "Kenneth Payne"
+   ],
+   "https://academic.oup.com/book/38878",
+   [
+    0
+   ]
+  ],
+  "Offense-Defense Theory and Its Critics": [
+   [
+    "Sean M. Lynn-Jones"
+   ],
+   "https://www.tandfonline.com/doi/abs/10.1080/09636419509347600",
+   [
+    0
+   ]
+  ],
+  "Autonomous Weapons Systems and Changing Norms in International Relations": [
+   [
+    "Ingvild Bode",
+    "Hendrik Huelss"
+   ],
+   "https://www.cambridge.org/core/journals/review-of-international-studies/article/autonomous-weapons-systems-and-changing-norms-in-international-relations/8E8CC29419AF2EF403EA02ACACFCF223",
+   [
+    0,
+    1
+   ]
+  ],
+  "Seizing the Enigma": [
+   [
+    "David Kahn"
+   ],
+   "https://www.casematepublishers.com/9781783378586/seizing-the-enigma/",
+   [
+    0
+   ]
+  ],
+  "Army of None": [
+   [
+    "Paul Scharre"
+   ],
+   "https://www.cnas.org/people/paul-scharre",
+   [
+    0
+   ]
+  ],
+  "Autonomous Weapons and Operational Risk": [
+   [
+    "Paul Scharre"
+   ],
+   "https://www.cnas.org/publications/reports/autonomous-weapons-and-operational-risk",
+   [
+    0
+   ]
+  ],
+  "Perception and Misperception": [
+   [
+    "Robert Jervis"
+   ],
+   "https://www.cambridge.org/core/journals/world-politics/article/abs/cooperation-under-the-security-dilemma/C8907431CCEFEFE762BFCA32F091C526",
+   [
+    0
+   ]
+  ],
+  "Chip War": [
+   [
+    "Chris Miller"
+   ],
+   "https://www.simonandschuster.com/authors/Chris-Miller/179303374",
+   [
+    0
+   ]
+  ],
+  "AI Superpowers": [
+   [
+    "Kai-Fu Lee"
+   ],
+   "https://www.aisuperpowers.com/about-the-book",
+   [
+    0
+   ]
+  ],
+  "The Tank Is Not Obsolete": [
+   [
+    "Rob Lee"
+   ],
+   "https://www.fpri.org/article/2022/09/the-tank-is-not-obsolete-and-other-observations-about-the-future-of-combat/",
+   [
+    0
+   ]
+  ],
+  "The End of Military Techno Pax Americana": [
+   [
+    "James Johnson"
+   ],
+   "https://nonproliferation.org/the-end-of-military-techno-pax-americana/",
+   [
+    0
+   ]
+  ],
+  "Battlefield Singularity": [
+   [
+    "Elsa B. Kania"
+   ],
+   "https://www.cnas.org/publications/reports/battlefield-singularity-artificial-intelligence-military-revolution-and-chinas-future-military-power",
+   [
+    0
+   ]
+  ],
+  "Technology and the Rise of Great Powers": [
+   [
+    "Jeffrey Ding"
+   ],
+   "https://press.princeton.edu/books/hardcover/9780691260334/technology-and-the-rise-of-great-powers",
+   [
+    0
+   ]
+  ],
+  "The Real AI Race": [
+   [
+    "Colin H. Kahl",
+    "Jim Mitre"
+   ],
+   "https://cisac.fsi.stanford.edu/publication/real-ai-race",
+   [
+    0,
+    1
+   ]
+  ],
+  "Artificial Intelligence A Modern Approach": [
+   [
+    "Stuart Russell",
+    "Peter Norvig"
+   ],
+   "https://www.pearson.com/en-us/subject-catalog/p/Russell-Artificial-Intelligence-AModern-Approach-4th-Edition/P200000003500?view=educator",
+   [
+    0,
+    1
+   ]
+  ],
+  "On War": [
+   [
+    "Carl von Clausewitz"
+   ],
+   "https://www.oupjapan.co.jp/en/node/5834",
+   [
+    0
+   ]
+  ],
+  "Situational Awareness The Decade Ahead": [
+   [
+    "Leopold Aschenbrenner"
+   ],
+   "https://situational-awareness.ai/",
+   [
+    0
+   ]
+  ],
+  "Superintelligence Paths": [
+   [
+    "Nick Bostrom"
+   ],
+   "https://www.oup.com.au/books/general-interest/art-technology/9780198739838",
+   [
+    0
+   ]
+  ],
+  "Prediction and Judgment Why Artificial Intelligence": [
+   [
+    "Avi Goldfarb",
+    "Jon R. Lindsay"
+   ],
+   "https://www.belfercenter.org/publication/prediction-and-judgment-why-artificial-intelligence-increases-importance-humans-war",
+   [
+    0,
+    1
+   ]
+  ],
+  "The New Era of Counterforce": [
+   [
+    "Keir A. Lieber",
+    "Daryl G. Press"
+   ],
+   "https://www.belfercenter.org/publication/new-era-counterforce-technological-change-and-future-nuclear-deterrence",
+   [
+    0,
+    1
+   ]
+  ],
+  "AI Governance A Research Agenda": [
+   [
+    "Allan Dafoe"
+   ],
+   "https://www.governance.ai/research-paper/agenda",
+   [
+    0
+   ]
+  ],
+  "Why AI Will Save the World": [
+   [
+    "Marc Andreessen"
+   ],
+   "https://pmarca.substack.com/p/why-ai-will-save-the-world",
+   [
+    0
+   ]
+  ],
+  "Information Technology and Military Power": [
+   [
+    "Jon R. Lindsay"
+   ],
+   "https://www.jstor.org/stable/10.7591/j.ctvq2w0mp",
+   [
+    0
+   ]
+  ],
+  "AI Safety and Automation Bias": [
+   [
+    "Lauren Kahn",
+    "Emelia S. Probasco",
+    "Ronnie Kinoshita"
+   ],
+   "https://cset.georgetown.edu/publication/ai-safety-and-automation-bias/",
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  "Artificial Intelligence International Competition and the Balance of Power": [
+   [
+    "Michael C. Horowitz"
+   ],
+   "https://tnsr.org/2018/05/artificial-intelligence-international-competition-and-the-balance-of-power/",
+   [
+    0
+   ]
+  ],
+  "Four Battlegrounds": [
+   [
+    "Paul Scharre"
+   ],
+   "https://www.cnas.org/publications/book/four-battlegrounds-power-in-the-age-of-artificial-intelligence",
+   [
+    0
+   ]
+  ],
+  "Weaponized Interdependence": [
+   [
+    "Henry Farrell",
+    "Abraham L. Newman"
+   ],
+   "https://www.belfercenter.org/publication/weaponized-interdependence-how-global-economic-networks-shape-state-coercion",
+   [
+    0,
+    1
+   ]
+  ],
+  "An Enigma Chronology": [
+   [
+    "David Kahn"
+   ],
+   "https://www.oreilly.com/library/view/how-i-discovered/9781466562042/chapter-58.html",
+   [
+    0
+   ]
+  ],
+  "Bending the Automation Bias Curve": [
+   [
+    "Michael C. Horowitz",
+    "Lauren Kahn"
+   ],
+   "https://academic.oup.com/isq/article/68/2/sqae020/7638566",
+   [
+    0,
+    1
+   ]
+  ],
+  "Regulating New Weapons Technology": [
+   [
+    "Rebecca Crootof"
+   ],
+   "https://www.crootof.com/rebecca-crootof-other-writing",
+   [
+    0
+   ]
+  ],
+  "The Limits of Safety": [
+   [
+    "Scott D. Sagan"
+   ],
+   "https://politicalscience.stanford.edu/publications/limits-safety-organizations-accidents-and-nuclear-weapons",
+   [
+    0
+   ]
+  ],
+  "Theory of International Politics": [
+   [
+    "Kenneth N. Waltz"
+   ],
+   "https://www.waveland.com/browse.php?r=a%7C684&t=530",
+   [
+    0
+   ]
+  ],
+  "Command and Control": [
+   [
+    "Eric Schlosser"
+   ],
+   "https://www.penguinrandomhouse.com/books/303337/command-and-control-by-eric-schlosser/",
+   [
+    0
+   ]
+  ],
+  "Human Compatible": [
+   [
+    "Stuart Russell"
+   ],
+   "https://www.penguinrandomhouse.com/books/566677/human-compatible-by-stuart-russell/9780525558620/",
+   [
+    0
+   ]
+  ],
+  "Thinking Fast and Slow": [
+   [
+    "Daniel Kahneman"
+   ],
+   "https://www.penguinrandomhouse.com/books/89308/thinking-fast-and-slow-by-daniel-kahneman/",
+   [
+    0
+   ]
+  ],
+  "Normal Accidents": [
+   [
+    "Charles Perrow"
+   ],
+   "https://press.princeton.edu/books/paperback/9780691004129/normal-accidents",
+   [
+    0
+   ]
+  ],
+  "The Bitter Lesson": [
+   [
+    "Rich Sutton"
+   ],
+   "https://bitterlesson.ai/",
+   [
+    0
+   ]
+  ],
+  "Behind the Enigma": [
+   [
+    "John Ferris"
+   ],
+   "https://www.bloomsbury.com/us/behind-the-enigma-9781635574654/",
+   [
+    0
+   ]
+  ],
+  "Just and Unjust Wars": [
+   [
+    "Michael Walzer"
+   ],
+   "https://www.hachettebookgroup.com/titles/michael-walzer/just-and-unjust-wars/9780465052714/?lens=basic-books",
+   [
+    0
+   ]
+  ],
+  "Why Arms Control Is So Rare": [
+   [
+    "Andrew J. Coe",
+    "Jane Vaynman"
+   ],
+   "https://www.cambridge.org/core/journals/american-political-science-review/article/why-arms-control-is-so-rare/BAC79354627F72CDDDB102FE82889B8A",
+   [
+    0,
+    1
+   ]
+  ],
+  "The Evolution of Nuclear Strategy": [
+   [
+    "Lawrence Freedman"
+   ],
+   "https://link.springer.com/book/9780333414156",
+   [
+    0
+   ]
+  ],
+  "Wired for War": [
+   [
+    "Peter Warren Singer"
+   ],
+   "https://wiredwar.pwsinger.com/author/",
+   [
+    0
+   ]
+  ],
+  "The Twilight Struggle": [
+   [
+    "Hal Brands"
+   ],
+   "https://yalebooks.yale.edu/book/9780300262698/the-twilight-struggle/",
+   [
+    0
+   ]
+  ],
+  "The Rise and Fall of the Great Powers": [
+   [
+    "Paul Kennedy"
+   ],
+   "https://www.penguinrandomhouse.com/books/91615/the-rise-and-fall-of-the-great-powers-by-paul-kennedy/9780679720195/",
+   [
+    0
+   ]
+  ],
+  "Arms and Influence": [
+   [
+    "Thomas C. Schelling"
+   ],
+   "https://yalebooks.yale.edu/book/9780300246742/arms-and-influence/",
+   [
+    0
+   ]
+  ],
+  "Superintelligence: Paths, Dangers, Strategies": [
+   [
+    "Nick Bostrom"
+   ],
+   "https://www.oup.com.au/books/general-interest/art-technology/9780198739838",
+   [
+    0
+   ]
+  ],
+  "Structuring Techlaw": [
+   [
+    "Rebecca Crootof",
+    "BJ Ard"
+   ],
+   "https://scholarship.richmond.edu/law-faculty-publications/1622/",
+   [
+    0,
+    1
+   ]
+  ],
+  "Artificial Intelligence: A Modern Approach": [
+   [
+    "Stuart Russell",
+    "Peter Norvig"
+   ],
+   "https://aima.cs.berkeley.edu/",
+   [
+    0,
+    1
+   ]
+  ],
+  "Situational Awareness: The Decade Ahead": [
+   [
+    "Leopold Aschenbrenner"
+   ],
+   "https://situational-awareness.ai/",
+   [
+    0
+   ]
+  ],
+  "When Speed Kills": [
+   [
+    "Michael C. Horowitz"
+   ],
+   "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3348356",
+   [
+    0
+   ]
+  ],
+  "When Speed Kills: Autonomous Weapon Systems, Deterrence, and Stability": [
+   [
+    "Michael C. Horowitz"
+   ],
+   "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3348356",
+   [
+    0
+   ]
+  ],
+  "AI Governance: A Research Agenda": [
+   [
+    "Allan Dafoe"
+   ],
+   "https://www.governance.ai/research-paper/agenda",
+   [
+    0
+   ]
+  ],
+  "Language Models are Unsupervised Multitask Learners": [
+   [
+    "Alec Radford",
+    "Jeffrey Wu",
+    "Rewon Child",
+    "David Luan",
+    "Dario Amodei",
+    "Ilya Sutskever"
+   ],
+   "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=1",
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  ],
+  "Rationalist Explanations for War": [
+   [
+    "James D. Fearon"
+   ],
+   "https://www.cambridge.org/core/journals/international-organization/article/abs/rationalist-explanations-for-war/E3B716A4034C11ECF8CE8732BC2F80DD",
+   [
+    0
+   ]
+  ],
+  "The Sources of Military Doctrine": [
+   [
+    "Barry R. Posen"
+   ],
+   "https://cornellpress.cornell.edu/book/9780801416330/the-sources-of-military-doctrine/",
+   [
+    0
+   ]
+  ],
+  "Machine Learning, Artificial Intelligence, and the Use of Force by States": [
+   [
+    "Ashley Deeks",
+    "Noam Lubell",
+    "Daragh Murray"
+   ],
+   "https://www.law.virginia.edu/scholarship/publication/ashley-s-deeks/640636",
+   [
+    0
+   ]
+  ],
+  "Before algorithmic Armageddon: anticipating immediate risks to restraint when AI infiltrates decisions to wage war": [
+   [
+    "Toni Erskine"
+   ],
+   "https://www.tandfonline.com/doi/abs/10.1080/10357718.2024.2345636",
+   [
+    0
+   ]
+  ],
+  "Technology and the Rise of Great Powers: How Diffusion Shapes Economic Competition": [
+   [
+    "Jeffrey Ding"
+   ],
+   "https://press.princeton.edu/books/paperback/9780691260341/technology-and-the-rise-of-great-powers",
+   [
+    0
+   ]
+  ],
+  "Mapping the Semiconductor Supply Chain: The Critical Role of the Indo-Pacific Region": [
+   [
+    "Akhil Thadani",
+    "Gregory C. Allen"
+   ],
+   "https://www.csis.org/analysis/mapping-semiconductor-supply-chain-critical-role-indo-pacific-region",
+   [
+    0,
+    1
+   ]
+  ],
+  "AI and Compute": [
+   [
+    "Dario Amodei",
+    "Danny Hernandez"
+   ],
+   "https://openai.com/index/ai-and-compute/",
+   [
+    0,
+    1
+   ]
+  ],
+  "AI and the Bomb": [
+   [
+    "James Johnson"
+   ],
+   "https://abdn.elsevierpure.com/en/publications/ai-and-the-bomb-nuclear-command-amp-control-in-the-age-of-the-alg/",
+   [
+    0
+   ]
+  ],
+  "Tell me what you don’t know: large language models and the pathologies of intelligence analysis": [
+   [
+    "Sarah Logan"
+   ],
+   "https://www.tandfonline.com/doi/abs/10.1080/10357718.2024.2331733",
+   [
+    0
+   ]
+  ],
+  "Certainty and algorithmic accountability in the decision to go to war: Lessons from evidentiary approaches in international criminal law": [
+   [
+    "Sarah Logan"
+   ],
+   "https://www.cambridge.org/core/journals/cambridge-forum-on-ai-law-and-governance/article/certainty-and-algorithmic-accountability-in-the-decision-to-go-to-war-lessons-from-evidentiary-approaches-in-international-criminal-law/0CB81F0C8E2D67FD15685F8AE44EFB9A",
+   [
+    0
+   ]
+  ],
+  "The Strategy of Conflict": [
+   [
+    "Thomas C. Schelling"
+   ],
+   "https://rzeckhauser.scholars.harvard.edu/sites/g/files/omnuum4441/files/rzeckhauser/files/reflections_on_thomas_schelling.pdf#page=5",
+   []
+  ],
+  "The Fourth Industrial Revolution and International Security": [
+   [
+    "Dennis Murphy",
+    "Lawrence Rubin"
+   ],
+   "https://www.tandfonline.com/doi/full/10.1080/00396338.2025.2459023",
+   [
+    0,
+    1
+   ]
+  ],
+  "The geopolitics of compute in the aftermath of the AI diffusion framework": [
+   [
+    "Dennis Murphy"
+   ],
+   "https://www.tandfonline.com/doi/full/10.1080/23738871.2026.2642613",
+   [
+    0
+   ]
+  ]
+ }
+}

@@ -112,6 +112,7 @@ assert.equal(remaining.filter(r=>r.fn!==undefined).length,68589);
 assert.equal(common.length,7112);
 const note='<p class="byline">Four working papers have been set aside pending publication. References to drafts on prediction, early warning, oversight and data separation preserve their arguments in the research notes. Dated counts in those notes reflect the collection at the time of analysis.</p>';
 out=out.replace('<details class="about"',note+'\n<details class="about"');
+const credits=compileCredits(out,remaining,common);
 const listing=bibliography(out,collections.slice(1),retained,DOCTYPE,strip);
 out=out.replace('</style>',()=>bibliographyCSS+'</style>')
  .replace('<ol class="covered" id="coveredList"></ol>',()=>listing);
@@ -125,7 +126,6 @@ assert(summary>end);
 tail=(tail.slice(0,start)+'const groups='+safe(collections.slice(1))+';\n  '+'const seen=new Set();\n'+orderScript+'\n'+tail.slice(summary))
  .replaceAll("'H','S','K','M',",'').replaceAll("r.p==='K'||",'');
 const asset=file=>fs.readFileSync(new URL(file,import.meta.url),'utf8').replace(/\r\n/g,'\n');
-const credits=compileCredits(out,remaining,common);
 const directory='const AUDIT_NAMES='+safe(credits)+';\n// End credit data\n';
 const offline=`
 const rowNo=new WeakMap(),offsets={},sharedNo=new WeakMap();

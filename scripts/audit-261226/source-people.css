@@ -33,3 +33,12 @@
 .sa-tags :focus-visible,.sa-tools :focus-visible{outline:3px solid #ac772b;outline-offset:2px}
 @media(max-width:620px){.sa-tools .sa-head label:nth-child(-n+2){flex-basis:100%}.sa-tools{padding:.72rem}.sa-tools .sa-head{gap:.45rem}}
 @media print{.sa-tools,.sa-tags{display:none!important}}
+.sa-evidence{font:400 .81rem/1.48 var(--sans);color:var(--navy);overflow-wrap:anywhere;margin:.42rem 0 0;max-width:100%}
+.sa-evidence>summary{cursor:pointer;font-weight:600;color:inherit;padding:.25rem 0}
+.sa-evidence[open]{padding:.5rem .65rem;border-left:3px solid var(--rule);background:var(--paper)}
+.sa-evidence>p{margin:.45rem 0;font:inherit}
+.sa-evidence>div{padding:.3rem 0;border-top:1px solid var(--rule)}
+.sa-evidence a,.sa-card a{text-decoration:underline}
+.sa-tools .sa-level{max-width:min(100%,21rem);text-overflow:ellipsis}
+.author-proof{display:block;width:100%;font:400 .82rem/1.45 var(--sans)}
+@media(max-width:620px){.sa-tools .sa-head label:has(.sa-level),.sa-tools .sa-level{width:100%;max-width:100%}}

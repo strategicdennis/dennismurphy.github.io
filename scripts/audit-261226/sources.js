@@ -24,7 +24,7 @@ function paginate(count,size,page,go){
 try{
  const {cat,seq}=key?JSON.parse($('#datum').textContent):await get('catalog.json');
  P=cat;
- const db=key?JSON.parse($('#datum').textContent).credits:await get('source-tags-v7.json');
+ const db=key?JSON.parse($('#datum').textContent).credits:await get('source-tags-v8.json');
  if(kind==='shared'){
   const shared=await get('shared.json');
   const records=shared.map((r,i)=>({...r,id:i+1,sort:plain(r.src),text:plain(r.src+' '+r.cites.map(c=>P[c.p].name+' '+c.w+' '+c.u).join(' '))})).sort((a,b)=>Number(!!a.probable)-Number(!!b.probable)||b.cites.length-a.cites.length||a.sort.localeCompare(b.sort));
@@ -83,7 +83,7 @@ try{
   const version=++renderID,groups=seq.filter(k=>matched.has(k)),size=showAll?seq.length:25;
   page=Math.max(0,Math.min(page,Math.ceil(groups.length/size)-1));
   const n=groups.reduce((x,k)=>x+matched.get(k),0);
-  status.textContent=`Showing ${n} of ${total} entries across ${groups.length} ${groups.length===1?'paper':'papers'}`+progress;
+  status.textContent=`Showing ${fmt(n)} of ${fmt(total)} entries across ${fmt(groups.length)} ${groups.length===1?'paper':'papers'}`+progress;
   paginate(groups.length,size,page,p=>{page=p;paint().catch(fail)});
   const subset=groups.slice(page*size,(page+1)*size);
   const output=await Promise.all(subset.map(async k=>{
