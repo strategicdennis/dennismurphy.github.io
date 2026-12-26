@@ -1,16 +1,58 @@
-name: Review public citation metadata
+name: Check published audit identity filters
 on:
   push:
     branches: [audit-bylines-261226-r8]
-permissions:
-  contents: read
+permissions: {}
 jobs:
-  check:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          sparse-checkout: review
-      - run: python review/dois.py
+      - name: Check public version and filter behavior in Chrome
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.55.1
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright-core';
+          import assert from 'node:assert/strict';
+          const root='https://dennismurphy.xyz/technologyandsecurity/sourceaudit26.12.26/';
+          const browser=await chromium.launch({channel:'chrome',headless:true});
+          try {
+            const page=await browser.newPage();
+            page.setDefaultTimeout(40000);
+            const errors=[];
+            page.on('pageerror',e=>errors.push(e.message));
+            const open=async path=>{
+              const resp=await page.goto(root+path+'?release=8',{waitUntil:'domcontentloaded'});
+              console.log(path,resp.status());
+              assert.equal(resp.status(),200);
+            };
+            const count=async(sel,txt)=>page.waitForFunction(([s,v])=>document.querySelector(s)?.textContent.includes(v),[sel,txt]);
+            await open('all_sources.html');
+            await count('#count','68,589');
+            await page.selectOption('.sa-level','review');
+            await count('#count','46,610');
+            await page.selectOption('.sa-level','8');
+            await count('#count','986 of');
+            await page.locator('.sa-evidence summary').first().click();
+            await page.locator('.sa-evidence[open] a').first().waitFor();
+            assert.match(await page.locator('.sa-evidence[open]').first().innerText(),/sa-[a-f0-9]{16}/);
+            console.log('PASS audit totals, review filter, evidence IDs and links');
+            await open('shared_sources.html');
+            await count('#matches','7,112');
+            await page.selectOption('.sa-level','8');
+            await count('#matches','235 of');
+            console.log('PASS shared sources');
+            await open('papers_covered.html');
+            await count('.bib-count','1,718');
+            await page.fill('#author-search','sa-eaaa637d470ee26a');
+            await page.locator('#author-hits .author-pick').first().click();
+            await count('.bib-count','18 of');
+            const dl=page.waitForEvent('download');
+            await page.locator('[data-word]').first().click();
+            const doc=await dl;
+            assert.equal(doc.suggestedFilename(),'Chicago-bibliography-18.docx');
+            assert.equal(await doc.failure(),null);
+            console.log('PASS bibliography, stable ID and filtered Word export');
+            assert.equal(errors.length,0);
+          } finally {await browser.close()}
+          JS
