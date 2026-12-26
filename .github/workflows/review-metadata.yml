@@ -8,14 +8,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 12
-    strategy:
-      max-parallel: 1
-      fail-fast: false
-      matrix:
-        range: ["0-200","200-600","600-1000","1000-1400"]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           sparse-checkout: review
-      - run: python review/compare.py "${{ matrix.range }}"
+      - run: python review/dois.py
