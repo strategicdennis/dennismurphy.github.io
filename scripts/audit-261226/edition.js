@@ -31,7 +31,7 @@ function run(){
  $('#matches').textContent=shown.toLocaleString('en-US')+' of '+entries.length.toLocaleString('en-US')
 }
 if(entries.length){
- for(const el of entries)el.dataset.search=el.textContent.toLowerCase();
+ for(const el of entries)el.dataset.search=(el.textContent+' '+(el.dataset.alias||'')).toLowerCase();
  filter.addEventListener('input',run);
  for(const b of all('[data-t]'))b.onclick=()=>{
   type=b.dataset.t;for(const x of all('[data-t]'))x.setAttribute('aria-pressed',String(x===b));run()

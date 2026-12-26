@@ -1,6 +1,7 @@
 // The original snapshot is checksum-pinned by parse.mjs. Identify the papers by ID,
 // not title, surname, document type or position in the other lists.
 import {markup,script,items,keys,seq,collections,rows,SHARED,P,S,B,DOCTYPE,DOCTYPE_ORDER,data,strip} from './parse.mjs';
+import {bibliography,bibliographyCSS,orderScript} from './bibliography.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const withdrawn=new Set(['H','S','K','M']);
@@ -110,11 +111,17 @@ assert.equal(remaining.filter(r=>r.fn!==undefined).length,68589);
 assert.equal(common.length,7112);
 const note='<p class="byline">Four working papers have been set aside pending publication. References to drafts on prediction, early warning, oversight and data separation preserve their arguments in the research notes. Dated counts in those notes reflect the collection at the time of analysis.</p>';
 out=out.replace('<details class="about"',note+'\n<details class="about"');
+const listing=bibliography(out,collections.slice(1),retained,DOCTYPE,strip);
+out=out.replace('</style>',()=>bibliographyCSS+'</style>')
+ .replace('<ol class="covered" id="coveredList"></ol>',()=>listing);
+assert(out.includes('id="bib-order"'));
 const safe=v=>JSON.stringify(v).replaceAll('<','\\u003c');
 let tail=script.slice(script.indexOf('let cur=null;'));
 const start=tail.indexOf('const groups=',tail.indexOf('function coveredList')),end=tail.indexOf('const seen=',start);
 assert(start>0&&end>start);
-tail=(tail.slice(0,start)+'const groups='+safe(collections.slice(1))+';\n  '+tail.slice(end))
+const summary=tail.indexOf("const s=document.querySelector('#papers-covered>summary')",end);
+assert(summary>end);
+tail=(tail.slice(0,start)+'const groups='+safe(collections.slice(1))+';\n  '+'const seen=new Set();\n'+orderScript+'\n'+tail.slice(summary))
  .replaceAll("'H','S','K','M',",'').replaceAll("r.p==='K'||",'');
 const revised=out+'<script>'+script.slice(0,script.indexOf('const P ='))+
  'const P = '+safe(retained)+';\nvar DOCTYPE='+safe(Object.fromEntries(Object.entries(DOCTYPE).filter(([k])=>keep(k))))+

@@ -66,7 +66,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view sourceaudit-2026-12-26-r2 -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fxq 'sourceaudit26.12.26.html'; then
+          if gh release view sourceaudit-2026-12-26-r3 -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fxq 'sourceaudit26.12.26.html'; then
             echo 'archived=true' >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@v4
@@ -85,10 +85,10 @@ jobs:
           file=sourceaudit26.12.26.html
           cat dashboard-source/technologyandsecurity/audit.gz.?? | gzip -dc > "$RUNNER_TEMP/original.html"
           node --max-old-space-size=4608 scripts/audit-261226/revise.mjs "$RUNNER_TEMP/original.html" "$file"
-          echo "dc30645a048cbaf20efe9a2ea84f792917d0079d1042d0aba55f18757ee24c6c  $file" | sha256sum --check
-          gh release create sourceaudit-2026-12-26-r2 "$file" --target "$GITHUB_SHA" --latest=false \
-            --title 'AI source audit · 26 December 2026 · Revised' \
-            --notes 'Revised single-file dashboard for offline reading. SHA-256: dc30645a048cbaf20efe9a2ea84f792917d0079d1042d0aba55f18757ee24c6c'
+          echo "8352bb15678c8e13d4b977d097d5466ac478e0085e588f7e7e988ad6fcea7508  $file" | sha256sum --check
+          gh release create sourceaudit-2026-12-26-r3 "$file" --target "$GITHUB_SHA" --latest=false \
+            --title 'AI source audit · 26 December 2026 · Chicago bibliography' \
+            --notes 'Single-file dashboard with an annotated Chicago bibliography. SHA-256: 8352bb15678c8e13d4b977d097d5466ac478e0085e588f7e7e988ad6fcea7508'
 
   deploy:
     environment:

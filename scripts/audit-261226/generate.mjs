@@ -1,12 +1,13 @@
+import {orderScript} from './bibliography.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {markup as a,script as j,cut,strip,sect,items,intro,between,keys,seq,P,S,B,DOCTYPE,DOCTYPE_ORDER,data,rows,SHARED,collections} from './parse.mjs';
 const dest=process.argv[3], here=path.dirname(fileURLToPath(import.meta.url));
-const ed='sourceaudit26.12.26', base='/technologyandsecurity/', R=base+ed+'/', H=base+ed+'.html', arc='https://github.com/strategicdennis/dennismurphy.github.io/releases/download/sourceaudit-2026-12-26-r2/sourceaudit26.12.26.html';
+const ed='sourceaudit26.12.26', base='/technologyandsecurity/', R=base+ed+'/', H=base+ed+'.html', arc='https://github.com/strategicdennis/dennismurphy.github.io/releases/download/sourceaudit-2026-12-26-r3/sourceaudit26.12.26.html';
 const list=[
- ['papers-covered','papers_covered','Papers covered','Browse 1,718 papers by publication.'],
+ ['papers-covered','papers_covered','Papers covered','Browse 1,718 Chicago citations by author or publication.'],
  ['how','methodology','How the audit works','Review the checks, status labels and limitations.'],
  ['byPaper','results_by_paper','Results by paper','Compare citation counts and findings.'],
  ['examined','examined','Examined, but not audited','Read summaries of 19 additional works.'],
@@ -58,7 +59,7 @@ const fonts=cut(a,'<link rel="preconnect"','<style>');
 const originalCSS=cut(a,'<style>','</style>').slice(7);
 const lib=x=>fs.readFileSync(path.join(here,x),'utf8');
 save(R+'edition.css',originalCSS+'\n'+lib('edition.css'));
-save(R+'edition.js',lib('edition.js'));
+save(R+'edition.js',lib('edition.js')+'\n'+orderScript);
 const helper=cut(j,'function fnCount','const tbody=')+'\n'+cut(j,'function rowHTML','function narrowed');
 save(R+'sources.js','const S='+JSON.stringify(S)+',B='+JSON.stringify(B)+';\n'+helper+'\n'+lib('sources.js'));
 const pages=new Map(), links=new Set();
@@ -91,7 +92,7 @@ ${tally}
 <details class="about prose context"><summary>Scope and introduction</summary>${banner.replace(/<h1>(.*?)<\/h1>/,'<h2>$1</h2>')}</details>`;
 page(H,'AI, nuclear risk, and geopolitics',home,{kind:'home'});
 save(R+'anchors.json',JSON.stringify(target));
-page(base+'sourceaudit.html','Source audit editions',`<section class="prose"><h2>26 December 2026</h2><p>AI, nuclear risk, and geopolitics · 1,718 papers · 68,589 source entries</p><p>${anchor(H,'Browse the multipage edition →')}</p><p>${anchor(arc,'Download the revised single-file dashboard')}</p><h2>Change log</h2><p>This edition separates the original dashboard into linked pages and loads source records on demand. Four working papers have been set aside pending publication in both the online and offline editions. The research notes retain their arguments with general attributions.</p></section>`);
+page(base+'sourceaudit.html','Source audit editions',`<section class="prose"><h2>26 December 2026</h2><p>AI, nuclear risk, and geopolitics · 1,718 papers · 68,589 source entries</p><p>${anchor(H,'Browse the multipage edition →')}</p><p>${anchor(arc,'Download the revised single-file dashboard')}</p><h2>Change log</h2><p>This edition separates the original dashboard into linked pages and loads source records on demand. Four working papers have been set aside pending publication in both the online and offline editions. The research notes retain their arguments with general attributions. Papers covered now lists full Chicago citations and annotations.</p></section>`);
 const filter=`<div class="filterline"><input class="search" id="filter" type="search" placeholder="Filter this list" aria-label="Filter this list"><span role="status" id="matches"></span></div>`;
 const panel=(id,html,opts={})=>page(urls[id],titles[id],html,{id,...opts});
 const summary=(label,h)=>h?`<details class="about context prose"><summary>${label}</summary>${h}</details>`:'';
@@ -100,17 +101,18 @@ panel('examined','<article class="prose">'+sect.examined+'</article>',{tool:true
 const index=[];
 function indexRow(t,u,detail,group){index.push([strip(t),u,strip(detail),group])}
 for(const [id,,t,d] of list)indexRow(t,urls[id],d,'Section');
-let covered='',n=0;
+let n=0;
 for(const [label,cs] of collections){
- covered+=' <li class="grp">'+label+'</li>';
  for(const k of cs){
   const p=cat[k];assert(p&&!p.group);p.group=strip(label);
-  covered+=`<li data-entry value="${++n}">${anchor(p.url,p.title)} — ${p.sub} <span class="doc-type">${p.type}</span></li>`;
+  n++;
   indexRow(p.title,p.url,p.sub+' · '+p.group+' · '+p.type,'Paper')
  }
 }
 assert.equal(n,keys.length);
-panel('papers-covered',filter+'<ol class="covered" id="coveredList">'+covered+'</ol>');
+const listing=sect['papers-covered'];
+assert.equal((listing.match(/class="citation"/g)||[]).length,keys.length);
+panel('papers-covered',filter+listing);
 panel('byPaper',tally+filter+`<div class="tally-wrap"><table class="tally-table"><thead><tr><th>Paper</th><th>Entries</th>${st.map(k=>'<th>'+S[k]+'</th>').join('')}</tr></thead><tbody>${seq.map(k=>`<tr data-entry><th scope="row">${anchor(cat[k].url,cat[k].name)}</th>${[cat[k].n,...cat[k].counts].map((v,i)=>'<td>'+anchor(urls.sources+'?paper='+encodeURIComponent(k)+(i?'&amp;status='+st[i-1]:''),num(v))+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`);
 
 const short=(s,n=240)=>s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'…':s;
