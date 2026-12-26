@@ -1,7 +1,7 @@
-#bibliography-app{--sea:#146560;--bg:#f1f6f4;--line:#cbd8d9;color:var(--navy);font:400 .93rem/1.5 var(--sans);scroll-margin-top:1rem}
+#bibliography-app{--sea:var(--mm);--bg:var(--paper);--line:var(--rule);color:var(--navy);font:400 .93rem/1.5 var(--sans);scroll-margin-top:1rem}
 #bibliography-app *{box-sizing:border-box}
 #bibliography-app :is(input,select,button,summary){font:inherit;color:inherit;cursor:pointer;min-height:36px}
-#bibliography-app :is(input[type=search],select,button){background:white;border:1px solid var(--line);padding:.42rem .72rem;border-radius:6px}
+#bibliography-app :is(input[type=search],select,button){background:var(--surface);border:1px solid var(--line);padding:.42rem .72rem;border-radius:6px}
 #bibliography-app :is(button,summary,select):hover{border-color:var(--sea);color:var(--sea)}
 #bibliography-app :focus-visible{outline:3px solid #ab702d;outline-offset:3px}
 #bibliography-app button:disabled{opacity:.55;cursor:default}
@@ -9,12 +9,12 @@
 #bibliography-app .bib-find,#bibliography-app .bib-facet summary{font:600 .83rem/1.4 var(--sans);display:block;padding:0;background:none;margin:0;border:0;list-style:none}
 #bibliography-app .bib-facet{position:relative;margin:0;border:0;background:none;padding:0;min-width:0}
 #bibliography-app summary:before,#bibliography-app summary:after,#bibliography-app summary::-webkit-details-marker{display:none}
-#bibliography-app input.bib-query,#bibliography-app summary span{display:block;width:100%;height:42px;line-height:40px;background:white;border:1px solid var(--line);padding:0 .72rem;margin:.32rem 0 0;font-size:.92rem;font-weight:400;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bibliography-app input.bib-query,#bibliography-app summary span{display:block;width:100%;height:42px;line-height:40px;background:var(--surface);border:1px solid var(--line);padding:0 .72rem;margin:.32rem 0 0;font-size:.92rem;font-weight:400;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bibliography-app input.bib-query{cursor:text;min-width:0}
 #bibliography-app summary span{padding-right:1.65rem}
 #bibliography-app summary span:after{content:'⌄';position:absolute;right:10px;bottom:3px;font-weight:bold}
 #bibliography-app details[open] summary span{border-color:var(--sea)}
-#bibliography-app .bib-panel{position:absolute;top:calc(100% + 5px);left:0;z-index:10;width:min(345px,85vw);background:white;border:1px solid var(--line);border-radius:9px;box-shadow:0 10px 26px #12304320;padding:6px}
+#bibliography-app .bib-panel{position:absolute;top:calc(100% + 5px);left:0;z-index:10;width:min(345px,85vw);background:var(--surface);border:1px solid var(--line);border-radius:9px;box-shadow:0 10px 26px #12304320;padding:6px}
 #bibliography-app details:last-of-type .bib-panel{right:0;left:auto}
 .bib-choices{max-height:min(42vh,340px);overflow:auto}
 #bibliography-app .bib-choices label{display:flex;gap:9px;align-items:center;padding:7px 9px;cursor:pointer;font-size:.87rem}
@@ -26,23 +26,31 @@
 .bib-result,.bib-figure-head{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;justify-content:space-between}
 .bib-result,#bib-help,.bib-status{font-size:.84rem;color:var(--muted);margin:0 0 .7rem}
 #bibliography-app .bib-count{font-weight:700;color:var(--sea);font-size:1rem}
-.bib-figure{padding:1rem 1.25rem;border-radius:10px;border:1px solid var(--line);background:white}
+.bib-figure{padding:1rem 1.25rem;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
 .bib-figure-head{font-weight:600;margin-bottom:.85rem}
 .bib-figure-head [role=group]{display:flex;gap:2px}
 #bibliography-app .bib-figure-head button{font-size:.84rem;padding:.3rem .72rem;border-color:transparent}
-#bibliography-app button[aria-pressed=true],#bibliography-app button[data-word]{background:var(--sea);color:white;border-color:var(--sea)}
+#bibliography-app button[aria-pressed=true],#bibliography-app button[data-word]{background:#146560;color:white;border-color:#146560}
 #bibliography-app [data-word]{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:.9rem}
-#bibliography-app button[data-word]:hover{background:#0e4a47}
+#bibliography-app button[data-word]:hover,#bibliography-app button[aria-pressed=true]:hover{background:#0e4a47;color:white}
+#bibliography-app input::placeholder{color:var(--muted);opacity:1}
+#bibliography-app .bib-end a{color:var(--sea)}
+@media(prefers-color-scheme:dark){
+ #bibliography-app{color-scheme:dark}
+ .bib-row i:before,.bib-graph[data-view=donut] .bib-row>span:first-child:before{filter:brightness(1.45)}
+ .bib-ring{filter:brightness(1.45)}
+ .bib-ring b{filter:brightness(.69)}
+}
 .bib-legend{max-height:300px;overflow:auto;flex:1;min-width:0;padding:0 .45rem 0 0}
 .bib-row{display:grid;grid-template-columns:minmax(13rem,27%) 1fr 4rem 4rem;gap:.75rem;align-items:center;font-size:.83rem;line-height:1.3;min-height:28px;padding:4px 0;font-variant-numeric:tabular-nums}
 .bib-row b,.bib-row span:last-child{text-align:right}
 .bib-row span:last-child{color:var(--muted)}
-.bib-row i{background:#edf2f4;height:10px;border-radius:3px}
+.bib-row i{background:var(--paper);height:10px;border-radius:3px}
 .bib-row i:before{content:'';display:block;background:var(--series);height:100%;width:max(2px,var(--length));border-radius:3px}
 .bib-graph[data-view=donut]{display:flex;align-items:center;justify-content:center;gap:6%}
 .bib-ring{flex:none;display:grid;place-items:center;width:min(22vw,212px);aspect-ratio:1;border-radius:50%}
-.bib-ring b{background:white;width:66%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:600 1.6rem var(--serif)}
-.bib-graph:not([data-view=bars]) .bib-row{grid-template-columns:1fr 3rem 4rem;border-bottom:1px solid #e5eaea}
+.bib-ring b{background:var(--surface);width:66%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:600 1.6rem var(--serif)}
+.bib-graph:not([data-view=bars]) .bib-row{grid-template-columns:1fr 3rem 4rem;border-bottom:1px solid var(--rule)}
 .bib-graph:not([data-view=bars]) i{display:none}
 .bib-graph[data-view=donut] .bib-row>span:first-child:before{content:'';display:inline-block;background:var(--series);width:10px;height:10px;margin-right:9px;border-radius:2px}
 #bibliography-app .bib-options{gap:1rem;margin:1.45rem 0 .7rem;justify-content:flex-start}

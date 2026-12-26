@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {markup as a,script as j,cut,strip,sect,items,intro,between,keys,seq,P,S,B,DOCTYPE,DOCTYPE_ORDER,data,rows,SHARED,collections} from './parse.mjs';
 const dest=process.argv[3], here=path.dirname(fileURLToPath(import.meta.url));
-const ed='sourceaudit26.12.26', base='/technologyandsecurity/', R=base+ed+'/', H=base+ed+'.html', arc='https://github.com/strategicdennis/dennismurphy.github.io/releases/download/sourceaudit-2026-12-26-r4/sourceaudit26.12.26.html';
+const ed='sourceaudit26.12.26', base='/technologyandsecurity/', R=base+ed+'/', H=base+ed+'.html', arc='https://github.com/strategicdennis/dennismurphy.github.io/releases/download/sourceaudit-2026-12-26-r5/sourceaudit26.12.26.html';
 const list=[
  ['papers-covered','papers_covered','Papers covered','Filter, chart and export 1,718 Chicago citations.'],
  ['how','methodology','How the audit works','Review the checks, status labels and limitations.'],
@@ -73,7 +73,7 @@ function page(url,title,body,{parent='',id='',kind='',key='',tool=false,extra=''
  assert(!pages.has(url),url);
  const crumb=`<div class="crumb">${anchor(H,'Overview')}${parent?' / '+anchor(urls[parent],titles[parent]):''} / ${parent?'Reading view':esc(title)}</div>`;
  const pageHTML=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} · Source audit · 26 December 2026</title>${fonts}<link rel="stylesheet" href="${R}edition.css${id==='papers-covered'?'?bib=4':''}">
+<title>${esc(title)} · Source audit · 26 December 2026</title>${fonts}<link rel="stylesheet" href="${R}edition.css${id==='papers-covered'?'?bib=5':''}">
 <script defer src="${R}edition.js${id==='papers-covered'?'?bib=4':''}"></script>${extra}</head>
 <body data-root="${R}" data-kind="${kind}" data-key="${key}"><a href="#main" class="skip">Skip to content</a>${nav}
 <main id="main" class="wrap">${url===H?'':crumb+'<h1>'+esc(title)+'</h1>'}${desc?'<p class="subtitle">'+desc+'</p>':''}${tool?tools:''}
