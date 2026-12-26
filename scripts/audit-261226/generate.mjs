@@ -1,3 +1,4 @@
+import {authorLinks} from './authors.mjs';
 import {orderScript} from './bibliography.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -5,7 +6,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {markup as a,script as j,cut,strip,sect,items,intro,between,keys,seq,P,S,B,DOCTYPE,DOCTYPE_ORDER,data,rows,SHARED,collections} from './parse.mjs';
 const dest=process.argv[3], here=path.dirname(fileURLToPath(import.meta.url));
-const ed='sourceaudit26.12.26', base='/technologyandsecurity/', R=base+ed+'/', H=base+ed+'.html', arc='https://github.com/strategicdennis/dennismurphy.github.io/releases/download/sourceaudit-2026-12-26-r5/sourceaudit26.12.26.html';
+const ed='sourceaudit26.12.26', base='/technologyandsecurity/', R=base+ed+'/', H=base+ed+'.html', arc='https://github.com/strategicdennis/dennismurphy.github.io/releases/download/sourceaudit-2026-12-26-r6/sourceaudit26.12.26.html';
 const list=[
  ['papers-covered','papers_covered','Papers covered','Filter, chart and export 1,718 Chicago citations.'],
  ['how','methodology','How the audit works','Review the checks, status labels and limitations.'],
@@ -73,7 +74,7 @@ function page(url,title,body,{parent='',id='',kind='',key='',tool=false,extra=''
  assert(!pages.has(url),url);
  const crumb=`<div class="crumb">${anchor(H,'Overview')}${parent?' / '+anchor(urls[parent],titles[parent]):''} / ${parent?'Reading view':esc(title)}</div>`;
  const pageHTML=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} · Source audit · 26 December 2026</title>${fonts}<link rel="stylesheet" href="${R}edition.css${id==='papers-covered'?'?bib=5':''}">
+<title>${esc(title)} · Source audit · 26 December 2026</title>${fonts}<link rel="stylesheet" href="${R}edition.css${id==='papers-covered'?'?bib=6':''}">
 <script defer src="${R}edition.js${id==='papers-covered'?'?bib=4':''}"></script>${extra}</head>
 <body data-root="${R}" data-kind="${kind}" data-key="${key}"><a href="#main" class="skip">Skip to content</a>${nav}
 <main id="main" class="wrap">${url===H?'':crumb+'<h1>'+esc(title)+'</h1>'}${desc?'<p class="subtitle">'+desc+'</p>':''}${tool?tools:''}
@@ -114,7 +115,7 @@ assert.equal(n,keys.length);
 const listing=sect['papers-covered'];
 assert.equal((listing.match(/class="citation"/g)||[]).length,keys.length);
 target['bibliography-app']=urls['papers-covered']+'#bibliography-app';
-panel('papers-covered',listing.replace('class="bib-query"','id="filter" class="bib-query"').replace('class="bib-count"','id="matches" class="bib-count"'),{extra:'<script defer src="'+R+'explore.js"></script>'});
+panel('papers-covered',listing.replace('class="bib-query"','id="filter" class="bib-query"').replace('class="bib-count"','id="matches" class="bib-count"'),{extra:'<script defer src="'+R+'explore.js?bib=6"></script>'});
 panel('byPaper',tally+filter+`<div class="tally-wrap"><table class="tally-table"><thead><tr><th>Paper</th><th>Entries</th>${st.map(k=>'<th>'+S[k]+'</th>').join('')}</tr></thead><tbody>${seq.map(k=>`<tr data-entry><th scope="row">${anchor(cat[k].url,cat[k].name)}</th>${[cat[k].n,...cat[k].counts].map((v,i)=>'<td>'+anchor(urls.sources+'?paper='+encodeURIComponent(k)+(i?'&amp;status='+st[i-1]:''),num(v))+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`);
 
 const short=(s,n=240)=>s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'…':s;
@@ -163,7 +164,7 @@ const tabs=['arguments','fix','notes','additions'];
 for(const [i,k] of keys.entries()){
  const p=cat[k],parts=tabs.filter(id=>paper[k][id]);
  const chips=parts.map(id=>anchor(p.url+'#'+id,id==='arguments'?'Argument':titles[id])).join('')+anchor(p.url+'#audit','Source audit ('+p.n+')');
- let h=`<div class="paperlinks">${chips}</div>`;
+ let h=`<div class="paperlinks">${chips}</div>${authorLinks(k,urls['papers-covered'])}`;
  for(const id of parts){
   const it=paper[k][id];
   h+=section(id,(id==='arguments'?'':'<h2>'+titles[id]+'</h2>')+it.content.replace('<details ',id==='arguments'?'<details open ':'<details '));

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 export const source=fs.readFileSync(process.argv[2],'utf8');
 const expected=process.argv[1].endsWith('revise.mjs')
  ? 'cabd46665b0561c5f8e248b76995f59da3b0e149f4bd666f3f1c92882ecc5179'
- : '8d3f095c4e12bd6a64d160625f27cf09a65cd56f846d109df911b8348cb51972';
+ : 'fa4e29a08dcca165356b48770c105b15a6fc8d9e06c36c5754db6e9185ef747c';
 assert.equal(createHash('sha256').update(source).digest('hex'),expected);
 const [a,j]=source.split('<script>');
 export const markup=a, script=j;

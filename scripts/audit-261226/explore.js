@@ -44,11 +44,11 @@ function explore(){
  const wrap=document.getElementById('bibliography-app');
  if(!wrap)return;
  const $=s=>wrap.querySelector(s),all=s=>Array.from(wrap.querySelectorAll(s));
- const list=$('#coveredList'),order=$('#bib-order'),input=$('input[type=search]');
+ const list=$('#coveredList'),order=$('#bib-order'),input=$('.bib-query');
  const original=[...list.children],grouped=original.slice().sort((a,b)=>a.dataset.pos-b.dataset.pos);
  const plain=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ').trim();
  const records=original.filter(el=>el.hasAttribute('data-entry')).map(el=>({
-  el,text:plain(el.textContent+' '+el.dataset.alias),...el.dataset
+  el,text:plain(el.querySelector('.citation').textContent+' '+el.querySelector('.annotation').textContent+' '+el.dataset.alias),...el.dataset
  }));
  const menus=all('.bib-facet'),fmt=n=>n.toLocaleString('en-US');
  const dimensions=['publication','format','year'];
@@ -111,6 +111,7 @@ function explore(){
   }
   chart.append(legend);
  }
+ // Author filters
  function refresh(){
   const terms=plain(input.value).split(/\s+/).filter(Boolean);
   const filters={},counts={};
@@ -123,7 +124,7 @@ function explore(){
   }
   chosen=[];
   for(const r of records){
-   const match=terms.every(term=>r.text.includes(term));
+   const match=authorMatch(r)&&terms.every(term=>r.text.includes(term));
    const excluded=dimensions.filter(key=>filters[key].size&&!filters[key].has(r[key]));
    const show=match&&!excluded.length;
    if(r.el.hidden===show)r.el.hidden=!show;
@@ -150,7 +151,7 @@ function explore(){
    b.disabled=!chosen.length;
    b.title='Download '+fmt(chosen.length)+' citations without summaries';
   }
-  $('.bib-reset').disabled=!input.value&&!boxes.some(b=>b.checked);
+  $('.bib-reset').disabled=!input.value&&!authorActive()&&!boxes.some(b=>b.checked);
   $('.bib-status').textContent='';
   draw();
  }
@@ -164,6 +165,7 @@ function explore(){
  for(const box of boxes)box.onchange=refresh;
  input.addEventListener('input',refresh);
  $('.bib-reset').onclick=()=>{
+  resetAuthors();
   input.value='';
   for(const b of boxes)b.checked=false;
   refresh();

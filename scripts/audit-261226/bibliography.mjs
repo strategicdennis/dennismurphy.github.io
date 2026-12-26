@@ -1,3 +1,4 @@
+import {authorTools,byline} from './authors.mjs';
 import {readFileSync} from 'node:fs';
 import {publication,format,year} from './metadata.mjs';
 import assert from 'node:assert/strict';
@@ -27,7 +28,7 @@ export function bibliography(html,groups,papers,types,strip){
    assert(type&&source&&date,'Missing bibliography data for '+k);
    const annotation=(note||'')+` <span class="bib-meta"><span>${source}</span> · <span>${type}</span> · <span>${date}</span></span>`;
    const alias=strip(papers[k].title).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
-   entries.push({key:normalize(citation),html:`<li data-entry data-publication="${source}" data-format="${type}" data-year="${date}" data-alias="${alias}" data-pos="${pos++}">${link}<div class="annotation">${annotation}</div></li>`});
+   entries.push({key:normalize(citation),html:`<li data-entry data-publication="${source}" data-format="${type}" data-year="${date}" data-alias="${alias}" data-pos="${pos++}">${link}<div class="annotation">${annotation}</div>${byline(k,citation)}</li>`});
   }
  }
  assert.equal(citations.size,0);
@@ -41,6 +42,7 @@ export function bibliography(html,groups,papers,types,strip){
   ${facet('publication','Publication type')}${facet('format','Document format')}${facet('year','Publication year')}
   <button type="button" class="bib-reset">Reset filters</button>
  </div>
+ ${authorTools}
  <div class="bib-result"><span><b class="bib-count" role="status"></b> papers</span><span>Choose multiple options in any filter.</span></div>
  <section class="bib-figure" aria-label="Distribution of selected papers">
   <div class="bib-figure-head">
@@ -57,8 +59,8 @@ export function bibliography(html,groups,papers,types,strip){
 }
 
 const read=name=>readFileSync(new URL(name,import.meta.url),'utf8').replace(/\r\n/g,'\n');
-export const orderScript=read('explore.js');
-export const bibliographyCSS=read('explore.css')+`
+export const orderScript=read('explore.js').replace('// Author filters',()=>read('author-controls.js'));
+export const bibliographyCSS=read('explore.css')+read('author-controls.css')+`
 .bib-options{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin:1.4rem 0 .5rem;font:600 .92rem/1.4 var(--sans);color:var(--navy)}
 .bib-options select{margin-left:.4rem;border:1px solid var(--rule);border-radius:5px;padding:.42rem;font:400 .92rem var(--sans);color:inherit;background:var(--paper)}
 ol.covered.bibliography{list-style:none;padding:0;margin:0 auto 2rem;--indent:clamp(1rem,4vw,3rem)}

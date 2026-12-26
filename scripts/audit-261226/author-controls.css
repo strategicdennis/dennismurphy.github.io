@@ -1,0 +1,37 @@
+
+.author-line,.more-credits>div{display:flex;flex-wrap:wrap;gap:.35rem .42rem;align-items:center;min-width:0}
+.author-line{font:400 .82rem/1.4 var(--sans);color:var(--muted);margin:.65rem 0 .5rem;overflow-wrap:anywhere}
+.author-line details.more-credits,#bibliography-app .author-hints details{padding:0;border:0;margin:0;background:none;max-width:100%}
+.author-line .more-credits[open]{flex-basis:100%}
+.author-line .more-credits>div{margin-top:.45rem}
+.author-line details.more-credits>summary,#bibliography-app .author-hints summary,#bibliography-app .author-line .more-credits summary{cursor:pointer;padding:.3rem 0;margin:0;background:none;border:0;min-height:auto;color:var(--mm);font:600 .82rem/1.5 var(--sans);letter-spacing:normal;text-transform:none;display:inline-block}
+.author-line>a,.author-line .more-credits a,#bibliography-app .author-line button[data-author]{display:inline-block;color:var(--navy);background:var(--surface);font:500 .82rem/1.35 var(--sans);border:1px solid var(--rule);border-radius:1rem;min-height:28px;text-align:left;padding:.25rem .66rem;max-width:100%;overflow-wrap:anywhere}
+#bibliography-app .author-line button[data-author]:hover,.author-line>a:hover{color:var(--mm);border-color:currentColor}
+#bibliography-app .author-line>a{color:var(--muted);font-size:.78rem;border:none;background:none;text-decoration:underline}
+#bibliography-app .author-tools{padding:.85rem 1rem;background:var(--surface);border:1px solid var(--rule);border-radius:8px;margin:.8rem 0;scroll-margin-top:5rem}
+#bibliography-app .author-head,#bibliography-app .author-hints,#bibliography-app .author-selected{display:flex;flex-wrap:wrap;gap:.5rem .85rem;align-items:end}
+#bibliography-app .author-head label{font:600 .83rem/1.4 var(--sans);flex:1 1 16rem;min-width:0}
+#bibliography-app .author-head label.author-mode{flex:0 1 auto}
+#bibliography-app .author-head :is(input,select,button){background:var(--paper);height:40px;font-size:.9rem;min-width:0}
+#bibliography-app .author-head :is(input,select){margin-top:.3rem;display:block;width:100%;font-weight:400}
+#bibliography-app .author-hints,#bibliography-app .author-feedback{font:.81rem/1.45 var(--sans);color:var(--muted);align-items:baseline;justify-content:space-between;gap:0 .45rem;margin-top:.32rem}
+#bibliography-app .author-hints summary{text-decoration:underline}
+#bibliography-app .author-hints p{font:inherit;color:inherit;max-width:82ch;margin:.32rem 0}
+#bibliography-app .author-tools [hidden],#bibliography-app .author-feedback:empty,#bibliography-app .author-selected:empty{display:none}
+#bibliography-app .author-selected{margin-top:.6rem;align-items:stretch}
+#bibliography-app .author-card{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;max-width:100%;padding:.15rem .4rem .15rem 0}
+#bibliography-app .author-card button{background:transparent;border:0;text-align:left;font-weight:600;font-size:.88rem;padding:.32rem;line-height:1.4;overflow-wrap:anywhere}
+#bibliography-app .author-card .author-star{font:1.35rem/1 var(--sans);text-align:center}
+#bibliography-app .author-star[aria-pressed=true]{color:var(--mm)}
+#bibliography-app .author-selected .author-card{background:var(--paper);border:1px solid var(--rule);border-radius:.5rem}
+#bibliography-app .author-card small{font-size:.79rem;grid-column:2;padding:0 .3rem .25rem;color:var(--muted);overflow-wrap:anywhere}
+#bibliography-app #author-hits{margin-top:.5rem;max-height:20rem;overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--rule);padding:.5rem}
+#bibliography-app #author-hits .author-card{border-bottom:1px solid var(--rule)}
+#bibliography-app #author-hits .author-card:hover{background:var(--paper)}
+#bibliography-app .author-head button[aria-pressed=true],#bibliography-app .author-line button[data-author][aria-pressed=true],#bibliography-app #author-hits .author-pick[aria-pressed=true]{background:var(--navy);color:var(--paper)}
+@media(max-width:600px){
+ #bibliography-app .author-head label:first-child{flex-basis:100%}
+ #bibliography-app .author-head{gap:.4rem}
+ #bibliography-app .author-head :is(button,select){padding:.32rem .45rem;font-size:.84rem}
+}
+@media print{.author-line,#bibliography-app .author-tools{display:none!important}}
