@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs';
+import {publication,format,year} from './metadata.mjs';
 import assert from 'node:assert/strict';
 
 // Use each audit's own Chicago entry in both the website and the offline edition.
@@ -21,38 +23,42 @@ export function bibliography(html,groups,papers,types,strip){
    citations.delete(k);
    const link=`<a class="citation" href="#arg-${k}">${citation}</a>`;
    const note=papers[k].sub;
-   const type=types[k]?.[0];
-   const annotation=(note||'')+(type?` <span class="doc-type">${type}</span>`:'');
+   const type=format.get(k)||types[k]?.[0],source=publication.get(k),date=year.get(k);
+   assert(type&&source&&date,'Missing bibliography data for '+k);
+   const annotation=(note||'')+` <span class="bib-meta"><span>${source}</span> · <span>${type}</span> · <span>${date}</span></span>`;
    const alias=strip(papers[k].title).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
-   entries.push({key:normalize(citation),html:`<li data-entry data-alias="${alias}" data-pos="${pos++}">${link}<div class="annotation">${annotation}</div></li>`});
+   entries.push({key:normalize(citation),html:`<li data-entry data-publication="${source}" data-format="${type}" data-year="${date}" data-alias="${alias}" data-pos="${pos++}">${link}<div class="annotation">${annotation}</div></li>`});
   }
  }
  assert.equal(citations.size,0);
  assert.equal(entries.length,Object.keys(papers).length);
  entries.sort((a,b)=>a.key<b.key?-1:a.key>b.key?1:0);
- return `<div class="bib-options"><span>Chicago bibliography</span><label>Order by <select id="bib-order" aria-controls="coveredList"><option value="author">Author (A–Z)</option><option value="publication">Publication</option></select></label></div>
-<ol class="covered bibliography" id="coveredList" role="list">${entries.map(e=>e.html).join('')}${headers.join('')}</ol>`;
+ const exportButton='<button type="button" data-word aria-describedby="bib-help"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Export Word</button>';
+ const facet=(key,title)=>`<details class="bib-facet" data-key="${key}"><summary>${title}<span>All</span></summary><div class="bib-panel"><button type="button">Clear ${title.toLowerCase()}</button><div class="bib-choices"></div></div></details>`;
+ return `<div id="bibliography-app">
+ <div class="bib-controls">
+  <label class="bib-find">Search bibliography<input type="search" class="bib-query" placeholder="Author, title or keyword" aria-controls="coveredList"></label>
+  ${facet('publication','Publication type')}${facet('format','Document format')}${facet('year','Publication year')}
+  <button type="button" class="bib-reset">Reset filters</button>
+ </div>
+ <div class="bib-result"><span><b class="bib-count" role="status"></b> papers</span><span>Choose multiple options in any filter.</span></div>
+ <section class="bib-figure" aria-label="Distribution of selected papers">
+  <div class="bib-figure-head">
+   <label>Papers by <select id="bib-breakdown" aria-label="Chart breakdown"><option value="publication">Publication type</option><option value="format">Document format</option><option value="year">Publication year</option></select></label>
+   <div role="group" aria-label="Chart style"><button type="button" data-view-mode="bars" aria-pressed="true">Bars</button><button type="button" data-view-mode="donut" aria-pressed="false">Donut</button><button type="button" data-view-mode="table" aria-pressed="false">Table</button></div>
+  </div>
+  <div class="bib-graph"></div>
+ </section>
+ <div class="bib-options"><h2>Chicago bibliography</h2>${exportButton}<label>Order by <select id="bib-order" aria-controls="coveredList"><option value="author">Author (A–Z)</option><option value="publication">Publication</option></select></label></div>
+ <div id="bib-help">Word exports include only the selected citations, in the order shown. Summaries stay on this page.</div>
+ <ol class="covered bibliography" id="coveredList" role="list">${entries.map(e=>e.html).join('')}${headers.join('')}</ol>
+ <div class="bib-options bib-end"><h2>Chicago bibliography</h2>${exportButton}<a href="#bibliography-app">Back to filters ↑</a></div>
+ <div class="bib-status" role="status"></div></div>`;
 }
 
-function setupOrder(){
- const order=document.getElementById('bib-order');
- if(!order)return;
- const list=document.getElementById('coveredList');
- const alpha=Array.from(list.children);
- const publications=alpha.slice().sort((a,b)=>Number(a.dataset.pos)-Number(b.dataset.pos));
- function arrange(){
-  const grouped=order.value==='publication';
-  list.classList.toggle('by-publication',grouped);
-  list.replaceChildren(...(grouped?publications:alpha));
-  for(const header of list.querySelectorAll('.grp'))header.hidden=!grouped;
-  list.closest('main')?.querySelector('#filter')?.dispatchEvent(new Event('input'));
- }
- order.addEventListener('change',arrange);
- if(order.value==='publication')arrange();
-}
-export const orderScript=';('+setupOrder.toString().replace(/\r\n/g,'\n')+')();';
-
-export const bibliographyCSS=`
+const read=name=>readFileSync(new URL(name,import.meta.url),'utf8').replace(/\r\n/g,'\n');
+export const orderScript=read('explore.js');
+export const bibliographyCSS=read('explore.css')+`
 .bib-options{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin:1.4rem 0 .5rem;font:600 .92rem/1.4 var(--sans);color:var(--navy)}
 .bib-options select{margin-left:.4rem;border:1px solid var(--rule);border-radius:5px;padding:.42rem;font:400 .92rem var(--sans);color:inherit;background:var(--paper)}
 ol.covered.bibliography{list-style:none;padding:0;margin:0 auto 2rem;--indent:clamp(1rem,4vw,3rem)}

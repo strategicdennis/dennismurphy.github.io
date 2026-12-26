@@ -30,7 +30,7 @@ function run(){
  }
  $('#matches').textContent=shown.toLocaleString('en-US')+' of '+entries.length.toLocaleString('en-US')
 }
-if(entries.length){
+if(entries.length&&!$('#bibliography-app')){
  for(const el of entries)el.dataset.search=(el.textContent+' '+(el.dataset.alias||'')).toLowerCase();
  filter.addEventListener('input',run);
  for(const b of all('[data-t]'))b.onclick=()=>{
