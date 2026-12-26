@@ -3,7 +3,10 @@ import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 export const source=fs.readFileSync(process.argv[2],'utf8');
-assert.equal(createHash('sha256').update(source).digest('hex'),'cabd46665b0561c5f8e248b76995f59da3b0e149f4bd666f3f1c92882ecc5179');
+const expected=process.argv[1].endsWith('revise.mjs')
+ ? 'cabd46665b0561c5f8e248b76995f59da3b0e149f4bd666f3f1c92882ecc5179'
+ : 'dc30645a048cbaf20efe9a2ea84f792917d0079d1042d0aba55f18757ee24c6c';
+assert.equal(createHash('sha256').update(source).digest('hex'),expected);
 const [a,j]=source.split('<script>');
 export const markup=a, script=j;
 const cut=(s,x,y)=>{const start=s.indexOf(x), end=s.indexOf(y,start+1);assert(start>=0&&end>start,x);return s.slice(start,end)};

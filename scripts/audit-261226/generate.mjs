@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {markup as a,script as j,cut,strip,sect,items,intro,between,keys,seq,P,S,B,DOCTYPE,DOCTYPE_ORDER,data,rows,SHARED,collections} from './parse.mjs';
 const dest=process.argv[3], here=path.dirname(fileURLToPath(import.meta.url));
-const ed='sourceaudit26.12.26', base='/technologyandsecurity/', R=base+ed+'/', H=base+ed+'.html', arc='https://github.com/strategicdennis/dennismurphy.github.io/releases/download/sourceaudit-2026-12-26/sourceaudit26.12.26.html';
+const ed='sourceaudit26.12.26', base='/technologyandsecurity/', R=base+ed+'/', H=base+ed+'.html', arc='https://github.com/strategicdennis/dennismurphy.github.io/releases/download/sourceaudit-2026-12-26-r2/sourceaudit26.12.26.html';
 const list=[
- ['papers-covered','papers_covered','Papers covered','Browse 1,722 papers by publication.'],
+ ['papers-covered','papers_covered','Papers covered','Browse 1,718 papers by publication.'],
  ['how','methodology','How the audit works','Review the checks, status labels and limitations.'],
  ['byPaper','results_by_paper','Results by paper','Compare citation counts and findings.'],
  ['examined','examined','Examined, but not audited','Read summaries of 19 additional works.'],
@@ -15,11 +15,11 @@ const list=[
  ['disagree','disagreements','Where the papers disagree','Compare competing interpretations.'],
  ['authors','authors','Authors','Find 196 author profiles and 3 provisional memos.'],
  ['institutions','institutions','Institutions','Browse 72 frequently cited institutions.'],
- ['sources','all_sources','All sources','Search 68,804 entries and filter by status.'],
+ ['sources','all_sources','All sources','Search 68,589 entries and filter by status.'],
  ['shared','shared_sources','Shared sources','Trace works cited by multiple papers.'],
  ['fix','priority_fixes','What to fix first','Review the most important issues in each paper.'],
- ['notes','textual_issues','Smaller textual issues','Find citation slips and typos in 1,713 papers.'],
- ['additions','suggested_additions','Possibly useful additions','Explore further reading for 1,712 papers.']
+ ['notes','textual_issues','Smaller textual issues','Find citation slips and typos in 1,709 papers.'],
+ ['additions','suggested_additions','Possibly useful additions','Explore further reading for 1,708 papers.']
 ];
 const urls=Object.fromEntries(list.map(([id,file])=>[id,R+file+'.html'])), titles=Object.fromEntries(list.map(([id,,t])=>[id,t]));
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -37,7 +37,7 @@ function unique(dir,t,i){
 keys.forEach((k,i)=>{
  const it=items.arguments[i],code=it.content.match(/class="arg ([^"]+)"/)[1].toLowerCase();
  assert(!codes[code]);codes[code]=k;
- const url=unique('papers',P[k].title,i);
+ const url=unique('papers',P[k].title,i+4);
  target['arg-'+k]=url+'#arg-'+k;
  paper[k]={url,arguments:it};
  const counts=[0,0,0,0];
@@ -76,22 +76,22 @@ function page(url,title,body,{parent='',id='',kind='',key='',tool=false,extra=''
 <body data-root="${R}" data-kind="${kind}" data-key="${key}"><a href="#main" class="skip">Skip to content</a>${nav}
 <main id="main" class="wrap">${url===H?'':crumb+'<h1>'+esc(title)+'</h1>'}${desc?'<p class="subtitle">'+desc+'</p>':''}${tool?tools:''}
 ${rewrite(body)}
-${footer}<div class="foot">${anchor(H,'Edition overview')}${anchor(urls.how,'Methodology')}${anchor(arc,'Download original HTML (206 MB)')}${anchor(base+'sourceaudit.html','All editions')}</div></main></body></html>`;
+${footer}<div class="foot">${anchor(H,'Edition overview')}${anchor(urls.how,'Methodology')}${anchor(arc,'Download single-file HTML')}${anchor(base+'sourceaudit.html','All editions')}</div></main></body></html>`;
  for(const m of pageHTML.matchAll(/(?:href|src|action)="(\/technologyandsecurity\/[^"]+)"/g))links.add(m[1]);
  const ids=new Set([...pageHTML.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]));
  pages.set(url,ids);save(url,pageHTML)
 }
 const total=Object.values(stats).reduce((a,b)=>a+b,0);
-assert.equal(total,68804);assert.equal(keys.length,1722);assert.equal(new Set(keys).size,1722);assert.equal(SHARED.length,7130);
+assert.equal(total,68589);assert.equal(keys.length,1718);assert.equal(new Set(keys).size,1718);assert.equal(SHARED.length,7112);
 const tally=`<div class="metrics">${st.map(k=>`<a href="${urls.sources}?status=${k}"><strong>${num(stats[k])}</strong><span><i class="dot ${k}"></i>${S[k]}</span></a>`).join('')}</div>`;
 const shelves=[['Research collection',0,4],['Literature analysis',4,7],['People and organizations',7,9],['Source auditing',9,14]];
-const home=`<section class="hero"><div class="eyebrow">Research collection &nbsp; / &nbsp; 26 December 2026</div><h1>AI, nuclear risk,<br>and geopolitics</h1><p>Explore <b>1,722 papers</b> and the checks behind <b>68,804 source entries</b>.</p>${search}<div class="under">${anchor(urls.sources,'Search inside source entries →')}</div></section>
+const home=`<section class="hero"><div class="eyebrow">Research collection &nbsp; / &nbsp; 26 December 2026</div><h1>AI, nuclear risk,<br>and geopolitics</h1><p>Explore <b>1,718 papers</b> and the checks behind <b>68,589 source entries</b>.</p>${search}<div class="under">${anchor(urls.sources,'Search inside source entries →')}</div></section>
 ${tally}
 <div class="shelves">${shelves.map(([label,b,e])=>`<section><h2>${label}</h2>${list.slice(b,e).map(([id,,t,d])=>anchor(urls[id],`<strong>${t}</strong><span>${d}</span>`,'shelf')).join('')}</section>`).join('')}</div>
-<details class="about prose context"><summary>Scope and original introduction</summary>${banner.replace(/<h1>(.*?)<\/h1>/,'<h2>$1</h2>')}</details>`;
+<details class="about prose context"><summary>Scope and introduction</summary>${banner.replace(/<h1>(.*?)<\/h1>/,'<h2>$1</h2>')}</details>`;
 page(H,'AI, nuclear risk, and geopolitics',home,{kind:'home'});
 save(R+'anchors.json',JSON.stringify(target));
-page(base+'sourceaudit.html','Source audit editions',`<section class="prose"><h2>26 December 2026</h2><p>AI, nuclear risk, and geopolitics · 1,722 papers · 68,804 source entries</p><p>${anchor(H,'Browse the multipage edition →')}</p><p>${anchor(arc,'Download the original single-file dashboard (206 MB)')}</p><h2>Change log</h2><p>This edition separates the original dashboard into linked pages and loads source records on demand. The archived HTML preserves the original layout, data and controls.</p></section>`);
+page(base+'sourceaudit.html','Source audit editions',`<section class="prose"><h2>26 December 2026</h2><p>AI, nuclear risk, and geopolitics · 1,718 papers · 68,589 source entries</p><p>${anchor(H,'Browse the multipage edition →')}</p><p>${anchor(arc,'Download the revised single-file dashboard')}</p><h2>Change log</h2><p>This edition separates the original dashboard into linked pages and loads source records on demand. Four working papers have been set aside pending publication in both the online and offline editions. The research notes retain their arguments with general attributions.</p></section>`);
 const filter=`<div class="filterline"><input class="search" id="filter" type="search" placeholder="Filter this list" aria-label="Filter this list"><span role="status" id="matches"></span></div>`;
 const panel=(id,html,opts={})=>page(urls[id],titles[id],html,{id,...opts});
 const summary=(label,h)=>h?`<details class="about context prose"><summary>${label}</summary>${h}</details>`:'';
@@ -172,7 +172,7 @@ for(const [i,k] of keys.entries()){
 }
 for(const id of tabs){
  const args=id==='arguments';
- let h=args?summary('How to read the summaries and document types',intro.arguments.split('<p class="toggle-row">')[0])+`<div id="typeFilter" class="type-filter"><button class="chip tf" aria-pressed="true" data-t="">All types (1722)</button>${DOCTYPE_ORDER.map(t=>{let n=keys.filter(k=>cat[k].type===t).length;return n?`<button class="chip tf" data-t="${esc(t)}" aria-pressed="false">${t} (${n})</button>`:''}).join('')}</div>`:'';
+ let h=args?summary('How to read the summaries and document types',intro.arguments.split('<p class="toggle-row">')[0])+`<div id="typeFilter" class="type-filter"><button class="chip tf" aria-pressed="true" data-t="">All types (1718)</button>${DOCTYPE_ORDER.map(t=>{let n=keys.filter(k=>cat[k].type===t).length;return n?`<button class="chip tf" data-t="${esc(t)}" aria-pressed="false">${t} (${n})</button>`:''}).join('')}</div>`:'';
  h+=filter;
  for(const [i,it] of items[id].entries()){
   let k=args?keys[i]:it.key,p=cat[k];
@@ -201,9 +201,9 @@ for(const id of ['themes','authors','institutions'])for(const it of items[id]){
 }
 const sharedFile=fs.readFileSync(path.join(dest,R.slice(1),'shared.json'),'utf8');
 assert.equal(sharedFile,JSON.stringify(shared));
-assert.equal(pages.size,2055);
-assert.equal(new Set(seq).size,1722);
-assert.deepEqual(st.map(k=>stats[k]),[59320,6498,131,2855]);
+assert.equal(pages.size,2051);
+assert.equal(new Set(seq).size,1718);
+assert.deepEqual(st.map(k=>stats[k]),[59175,6438,127,2849]);
 let verified=0;
 for(let i=0;i<part;i++){
  const file=JSON.parse(fs.readFileSync(path.join(dest,R.slice(1),'data',i+'.json')));

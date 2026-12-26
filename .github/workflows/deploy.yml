@@ -43,7 +43,8 @@ jobs:
         run: |
           set -eo pipefail
           source_file="$RUNNER_TEMP/sourceaudit26.12.26.html"
-          cat dashboard-source/technologyandsecurity/audit.gz.?? | gzip -dc > "$source_file"
+          cat dashboard-source/technologyandsecurity/audit.gz.?? | gzip -dc > "$RUNNER_TEMP/original.html"
+          node --max-old-space-size=4608 scripts/audit-261226/revise.mjs "$RUNNER_TEMP/original.html" "$source_file"
           node --max-old-space-size=4608 scripts/audit-261226/generate.mjs "$source_file" public
           bytes=$(du -sb public | cut -f1)
           echo "Published site size in bytes: $bytes"
@@ -65,26 +66,29 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view sourceaudit-2026-12-26 -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fxq 'sourceaudit26.12.26.html'; then
+          if gh release view sourceaudit-2026-12-26-r2 -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fxq 'sourceaudit26.12.26.html'; then
             echo 'archived=true' >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@v4
         if: steps.check.outputs.archived != 'true'
         with:
           persist-credentials: false
-          sparse-checkout: dashboard-source/technologyandsecurity
-      - name: Archive the verified original HTML once
+          sparse-checkout: |
+            dashboard-source/technologyandsecurity
+            scripts/audit-261226
+      - name: Archive the revised single-file HTML once
         if: steps.check.outputs.archived != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eo pipefail
           file=sourceaudit26.12.26.html
-          cat dashboard-source/technologyandsecurity/audit.gz.?? | gzip -dc > "$file"
-          echo "cabd46665b0561c5f8e248b76995f59da3b0e149f4bd666f3f1c92882ecc5179  $file" | sha256sum --check
-          gh release create sourceaudit-2026-12-26 "$file" --target "$GITHUB_SHA" --latest=false \
-            --title 'AI source audit · 26 December 2026' \
-            --notes 'Original single-file dashboard for offline reading. SHA-256: cabd46665b0561c5f8e248b76995f59da3b0e149f4bd666f3f1c92882ecc5179'
+          cat dashboard-source/technologyandsecurity/audit.gz.?? | gzip -dc > "$RUNNER_TEMP/original.html"
+          node --max-old-space-size=4608 scripts/audit-261226/revise.mjs "$RUNNER_TEMP/original.html" "$file"
+          echo "dc30645a048cbaf20efe9a2ea84f792917d0079d1042d0aba55f18757ee24c6c  $file" | sha256sum --check
+          gh release create sourceaudit-2026-12-26-r2 "$file" --target "$GITHUB_SHA" --latest=false \
+            --title 'AI source audit · 26 December 2026 · Revised' \
+            --notes 'Revised single-file dashboard for offline reading. SHA-256: dc30645a048cbaf20efe9a2ea84f792917d0079d1042d0aba55f18757ee24c6c'
 
   deploy:
     environment:
