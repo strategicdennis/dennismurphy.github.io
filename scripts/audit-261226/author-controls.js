@@ -43,7 +43,11 @@
   const btn=control(on?'★':'☆',()=>{
    const wasHit=hits.contains(btn);
    if(on)stars.delete(name);else stars.add(name);
-   try{localStorage.setItem(storage,JSON.stringify([...stars]))}
+   try{
+    const others=JSON.parse(localStorage.getItem(storage)||'[]').filter(n=>!directory.has(n));
+    localStorage.setItem(storage,JSON.stringify([...others,...stars]));
+    window.dispatchEvent(new CustomEvent('audit-starred',{detail:wrap}));
+   }
    catch{warning='Stars are available for this session only.'}
    if(!stars.size)tagged=false;
    updateAuthors();
@@ -135,5 +139,15 @@
   choose(chip.dataset.author);
   $('.author-tools').scrollIntoView({block:'start'});
  });
+ function syncTags(e){
+  if(e.detail===wrap||e.type==='storage'&&e.key!==storage||e.type==='pageshow'&&!e.persisted)return;
+  try{
+   const current=JSON.parse(localStorage.getItem(storage)||'[]');
+   stars.clear();for(const name of current)if(directory.has(name))stars.add(name);
+   if(!stars.size)tagged=false;
+   updateAuthors();
+  }catch{}
+ }
+ for(const type of ['audit-starred','storage','pageshow'])window.addEventListener(type,syncTags);
  if(picked.size)for(const b of directory.get(linked).chips)b.setAttribute('aria-pressed','true');
  renderAuthors();

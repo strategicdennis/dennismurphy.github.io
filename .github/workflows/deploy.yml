@@ -66,7 +66,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view sourceaudit-2026-12-26-r6 -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fxq 'sourceaudit26.12.26.html'; then
+          if gh release view sourceaudit-2026-12-26-r7 -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fxq 'sourceaudit26.12.26.html'; then
             echo 'archived=true' >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@v4
@@ -85,10 +85,10 @@ jobs:
           file=sourceaudit26.12.26.html
           cat dashboard-source/technologyandsecurity/audit.gz.?? | gzip -dc > "$RUNNER_TEMP/original.html"
           node --max-old-space-size=4608 scripts/audit-261226/revise.mjs "$RUNNER_TEMP/original.html" "$file"
-          echo "fa4e29a08dcca165356b48770c105b15a6fc8d9e06c36c5754db6e9185ef747c  $file" | sha256sum --check
-          gh release create sourceaudit-2026-12-26-r6 "$file" --target "$GITHUB_SHA" --latest=false \
+          echo "d9c0f92c83c8a5b9be0c324d75c24912999a9e68c208cc1e42ee7c18e827400a  $file" | sha256sum --check
+          gh release create sourceaudit-2026-12-26-r7 "$file" --target "$GITHUB_SHA" --latest=false \
             --title 'AI source audit · 26 December 2026 · Interactive bibliography (contrast update)' \
-            --notes 'Single-file dashboard with bibliography filters, charts and Word export. SHA-256: fa4e29a08dcca165356b48770c105b15a6fc8d9e06c36c5754db6e9185ef747c'
+            --notes 'Single-file dashboard with author filters for papers and cited sources. SHA-256: d9c0f92c83c8a5b9be0c324d75c24912999a9e68c208cc1e42ee7c18e827400a'
 
   deploy:
     environment:

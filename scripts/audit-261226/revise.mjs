@@ -3,6 +3,7 @@
 import {markup,script,items,keys,seq,collections,rows,SHARED,P,S,B,DOCTYPE,DOCTYPE_ORDER,data,strip} from './parse.mjs';
 import {bibliography,bibliographyCSS,orderScript} from './bibliography.mjs';
 import fs from 'node:fs';
+import {compileCredits} from './source-index.mjs';
 import assert from 'node:assert/strict';
 const withdrawn=new Set(['H','S','K','M']);
 assert.deepEqual(keys.slice(0,4),[...withdrawn]);
@@ -123,6 +124,33 @@ const summary=tail.indexOf("const s=document.querySelector('#papers-covered>summ
 assert(summary>end);
 tail=(tail.slice(0,start)+'const groups='+safe(collections.slice(1))+';\n  '+'const seen=new Set();\n'+orderScript+'\n'+tail.slice(summary))
  .replaceAll("'H','S','K','M',",'').replaceAll("r.p==='K'||",'');
+const asset=file=>fs.readFileSync(new URL(file,import.meta.url),'utf8').replace(/\r\n/g,'\n');
+const credits=compileCredits(out,remaining,common);
+const directory='const AUDIT_NAMES='+safe(credits)+';\n// End credit data\n';
+const offline=`
+const rowNo=new WeakMap(),offsets={},sharedNo=new WeakMap();
+for(const r of data)if(r.fn!==undefined){
+ const j=offsets[r.p]||0;rowNo.set(r,j);offsets[r.p]=j+1;
+}
+SHARED.forEach((r,j)=>sharedNo.set(r,j));
+const auditPeople=sourcePeople(AUDIT_NAMES,tbody,Object.keys(P),null,render);
+const commonPeople=sourcePeople(AUDIT_NAMES,document.getElementById('sharedRows'),Object.keys(P),SHARED,renderShared);
+`;
+function patch(from,to){
+ assert(tail.includes(from),from);
+ tail=tail.replace(from,()=>to);
+}
+patch('function rowHTML(r){',"function rowHTML(r,credit=''){");
+patch('${r.src}</span></td>','${r.src}</span>${credit}</td>');
+patch("function narrowed(){return ","function narrowed(){return auditPeople.active() || ");
+patch("const sig=paper+","const sig=String(auditPeople.active())+'|'+paper+");
+patch("if(paper!=='all' && r.p!==paper) continue;","if(paper!=='all' && r.p!==paper) continue;\n    if(!auditPeople.match(r.p,rowNo.get(r)))continue;");
+patch('html+=rowHTML(x.row);','html+=rowHTML(x.row,auditPeople.tags(x.row.p,rowNo.get(x.row)));');
+patch('const rows=[...SHARED].sort','const rows=[...SHARED].filter(r=>commonPeople.match(null,sharedNo.get(r))).sort');
+patch('${r.src}${r.probable?', '${r.src}${commonPeople.tags(null,sharedNo.get(r))}${r.probable?');
+patch('q.value=b.dataset.key;', 'auditPeople.reset();q.value=b.dataset.key;');
+patch('tally(); render(); renderShared();',directory+asset('source-people.js')+offline+'tally(); render(); renderShared();');
+out=out.replace('</style>',()=>asset('source-people.css')+'</style>');
 const revised=out+'<script>'+script.slice(0,script.indexOf('const P ='))+
  'const P = '+safe(retained)+';\nvar DOCTYPE='+safe(Object.fromEntries(Object.entries(DOCTYPE).filter(([k])=>keep(k))))+
  ';\nvar DOCTYPE_ORDER='+safe(DOCTYPE_ORDER)+';\nconst data = '+safe(remaining)+';\nconst SHARED = '+safe(common)+';\n'+tail;

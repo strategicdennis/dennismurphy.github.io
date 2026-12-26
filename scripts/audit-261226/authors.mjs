@@ -42,6 +42,7 @@ assert.equal(index.size,1718);
 assert.equal(distinct.size,3149);
 assert.equal(Object.keys(full).length,36);
 
+export {index as paperAuthors,notes as nameRecords,aliases as variants};
 function role(id,i){
  if(['yfb','yjh','ylb'].includes(id))return 'Editor';
  if(i>=({vl:1,fw:2,zlp:2,zlq:2,zsg:1,zsj:1}[id]??Infinity))return 'Contributor';

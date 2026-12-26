@@ -24,6 +24,7 @@ function paginate(count,size,page,go){
 try{
  const {cat,seq}=key?JSON.parse($('#datum').textContent):await get('catalog.json');
  P=cat;
+ const db=key?JSON.parse($('#datum').textContent).credits:await get('source-tags-v7.json');
  if(kind==='shared'){
   const shared=await get('shared.json');
   const records=shared.map((r,i)=>({...r,id:i+1,sort:plain(r.src),text:plain(r.src+' '+r.cites.map(c=>P[c.p].name+' '+c.w+' '+c.u).join(' '))})).sort((a,b)=>Number(!!a.probable)-Number(!!b.probable)||b.cites.length-a.cites.length||a.sort.localeCompare(b.sort));
@@ -31,9 +32,14 @@ try{
   function paint(p=0){
    status.textContent=fmt(filtered.length)+' of '+fmt(records.length)+' works';
    paginate(filtered.length,40,p,paint);
-   $('#sharedRows').innerHTML=filtered.slice(p*40,p*40+40).map(r=>`<tr id="work-${r.id}"><td class="ssrc" data-label="Source">${r.src}${r.probable?'<span class="prob">Probable</span>':''}<span class="cnt">${r.cites.length} papers</span><a class="jumpbtn" href="${root}all_sources.html?q=${encodeURIComponent(r.key)}">Show in audit</a></td><td data-label="Cited by"><ul>${r.cites.map(c=>`<li><a href="${P[c.p].url}#audit" class="ptag ${c.p}">${P[c.p].name}</a>, ${c.w}: ${c.u}</li>`).join('')}</ul></td></tr>`).join('')||'<tr><td colspan="2">No shared works match.</td></tr>'
+   $('#sharedRows').innerHTML=filtered.slice(p*40,p*40+40).map(r=>`<tr id="work-${r.id}"><td class="ssrc" data-label="Source">${r.src}${people.tags(null,r.id-1)}${r.probable?'<span class="prob">Probable</span>':''}<span class="cnt">${r.cites.length} papers</span><a class="jumpbtn" href="${root}all_sources.html?q=${encodeURIComponent(r.key)}">Show in audit</a></td><td data-label="Cited by"><ul>${r.cites.map(c=>`<li><a href="${P[c.p].url}#audit" class="ptag ${c.p}">${P[c.p].name}</a>, ${c.w}: ${c.u}</li>`).join('')}</ul></td></tr>`).join('')||'<tr><td colspan="2">No shared works match.</td></tr>'
   }
-  filter.oninput=()=>{filtered=records.filter(r=>r.text.includes(filter.value.toLowerCase().trim()));paint()};paint();return
+  function refreshShared(){
+   const term=filter.value.toLowerCase().trim();
+   filtered=records.filter(r=>people.match(null,r.id-1)&&r.text.includes(term));paint()
+  }
+  const people=sourcePeople(db,$('#sharedRows'),seq,shared,refreshShared);
+  filter.oninput=refreshShared;refreshShared();return
  }
  const paper=$('#paperSel'),q=$('#q'),body=$('#rows'),filters=all('.sf[data-filter]'),tags=Object.keys(S);
  let filter=tags.includes(params.get('status'))?params.get('status'):'all';
@@ -51,7 +57,9 @@ try{
   return cache.get(n)
  }
  const total=seq.reduce((n,k)=>n+P[k].n,0);
- function matches(r,k){
+ const people=sourcePeople(db,body,seq,null,trigger);
+ function matches(r,k,j){
+  if(!people.match(k,j))return false;
   if(filter!=='all'&&filter!==r.st)return false;
   if(!term)return true;
   const phrases=arr=>(arr||[]).map(x=>x[2]+' '+x[3]).join(' ').toLowerCase();
@@ -63,10 +71,10 @@ try{
   for(const r of rows){
    if(r.sec){pending=r.sec;continue}
    if(r.fn===undefined)continue;
-   i++;if(!matches(r,k))continue;
+   i++;if(!matches(r,k,i-1))continue;
    if(pending){html+=' <tr class="section"><td colspan="5">'+pending+'</td></tr>';pending=''}
    const id='citation-'+String(i).padStart(3,'0');
-   html+=rowHTML(r).replace('<tr ',`<tr id="${key?id:k+'-'+id}" `).replace('</td>',` <a class="cite" href="${P[k].url}#${id}" aria-label="Permanent link to entry ${i}">#</a></td>`)
+   html+=rowHTML(r,people.tags(k,i-1)).replace('<tr ',`<tr id="${key?id:k+'-'+id}" `).replace('</td>',` <a class="cite" href="${P[k].url}#${id}" aria-label="Permanent link to entry ${i}">#</a></td>`)
   }
   return html
  }
@@ -96,10 +104,10 @@ try{
  }
  async function run(){
   const t=++token;renderID++;matched=new Map();exceptions.clear();page=0;showAll=false;
-  term=q.value.toLowerCase().trim();expanded=paper.value!=='all'||filter!=='all'||!!term;
+  term=q.value.toLowerCase().trim();expanded=paper.value!=='all'||filter!=='all'||!!term||people.active();
   filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
   const candidates=paper.value==='all'?seq:[paper.value];
-  for(const k of candidates){const size=filter==='all'?P[k].n:P[k].counts[tags.indexOf(filter)];if(size)matched.set(k,size)}
+  for(const k of candidates){const size=people.active()?db.entries[k].reduce((sum,row,j)=>sum+Number((filter==='all'||filter===row[0])&&people.match(k,j)),0):filter==='all'?P[k].n:P[k].counts[tags.indexOf(filter)];if(size)matched.set(k,size)}
   if(!term)return paint();
   const parts=new Map();
   for(const k of matched.keys()){const n=P[k].part;if(!parts.has(n))parts.set(n,[]);parts.get(n).push(k)}
@@ -109,7 +117,7 @@ try{
    while(queue.length&&t===token){
     const [n,group]=queue.shift(),batch=await block(n);if(t!==token)return;
     for(const k of group){
-     const count=batch[k].filter(r=>r.fn!==undefined&&matches(r,k)).length;
+     let j=0;const count=batch[k].filter(r=>r.fn!==undefined&&matches(r,k,j++)).length;
      if(count)matched.set(k,count)
     }
     done++;
